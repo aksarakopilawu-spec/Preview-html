@@ -827,7 +827,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     demoButton.textContent='DEMO ROAST / PDF';
     demoButton.title='Simulasi batch lokal tanpa mengirim perintah ke ESP32.';
     startActions.appendChild(demoButton);
-    const isDemoApk=true; // Dedicated browser preview of the Demo simulator.
+    const isDemoApk=!!(window.NitiKopiAndroid&&NitiKopiAndroid.isDemoBuild())||new URLSearchParams(window.location.search).get('demo')==='1';
     if(isDemoApk)startButton.hidden=true;else demoButton.hidden=true;
     const demoResultsPanel=$('resultsPanel');
     if(resetButton&&demoResultsPanel){const resultActions=demoResultsPanel.querySelector('.controls');if(resultActions)resultActions.appendChild(resetButton);else demoResultsPanel.appendChild(resetButton);}
