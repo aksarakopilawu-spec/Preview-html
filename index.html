@@ -1008,7 +1008,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
       mirrorArchiveCounts();
       new MutationObserver(mirrorArchiveCounts).observe(archivePanel,{subtree:true,childList:true,characterData:true});
     }
-    const historyPanel=$('batches')?.closest('.panel');
+    let historyPanel=$('batches')?.closest('.panel');
     if(historyPanel){
       const details=document.createElement('details');
       details.id='dataRoastingPanel';
@@ -1046,7 +1046,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
       localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';
       historyContent.appendChild(localArchive);
       const mirrorBatchCount=()=>{
-        const count=historyList?.querySelectorAll('.batch-card,.batch-item,[data-batch]').length||0;
+        const count=historyList?.children.length||0;
         const target=$('roastBatchCountSummary');
         if(target)target.textContent=String(count);
       };
