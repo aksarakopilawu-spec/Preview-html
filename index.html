@@ -372,6 +372,40 @@
 }
 </style>
 
+
+<style id="layout1-archive-panel-flow-fix">
+/* Keep Google Drive sync and Data Roasting as separate, full-width stacked panels. */
+.start-view > #roastArchivePanel,
+.start-view > #dataRoastingPanel{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  float:none!important;
+  clear:both!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:14px 0 0!important;
+  transform:none!important;
+  flex:none!important;
+  align-self:stretch!important;
+  box-sizing:border-box!important;
+}
+.start-view > #roastArchivePanel{order:1}
+.start-view > #dataRoastingPanel{order:2}
+.start-view > #roastArchivePanel *,
+.start-view > #dataRoastingPanel *{min-width:0;box-sizing:border-box}
+.start-view > #roastArchivePanel .archive-columns,
+.start-view > #dataRoastingPanel .history-heading,
+.start-view > #dataRoastingPanel .archive-actions{max-width:100%}
+@media(max-width:600px){
+  .start-view > #roastArchivePanel,
+  .start-view > #dataRoastingPanel{margin-top:12px!important}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
