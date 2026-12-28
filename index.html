@@ -320,6 +320,58 @@
   #dataRoastingPanel .local-roast-archive .archive-status{margin:2px 0 8px}
   #dataRoastingPanel .local-roast-archive .batches{margin-top:0}
 </style>
+
+<style id="layout1-bottom-polish">
+/* Layout 1 · compact and aligned bottom actions */
+.start-view .start-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.start-view .start-actions .button{min-height:38px;padding:8px 12px;border-radius:9px;font-size:10px;letter-spacing:.045em;line-height:1.15}
+.start-view #startMonitoringButton{box-shadow:0 3px 10px #9caf6a22}
+#dataRoastingPanel .history-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+#dataRoastingPanel .history-heading>strong{font-size:11px;letter-spacing:.13em}
+#dataRoastingPanel .history-heading .archive-actions{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:6px;margin:0}
+#dataRoastingPanel .history-heading .archive-actions .button,
+#roastArchivePanel>.archive-actions .button,
+#roastArchivePanel .archive-toggle{
+  display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:32px;
+  padding:6px 9px;border-radius:8px;font-size:9px;font-weight:750;letter-spacing:.035em;
+  line-height:1.1;white-space:nowrap;box-shadow:none
+}
+#dataRoastingPanel .history-heading .archive-actions .button{background:#202a22;border-color:#39463a;color:var(--cream)}
+#dataRoastingPanel .history-heading .archive-actions #toggleRoastHistory{color:var(--green);border-color:#526344}
+#roastArchivePanel>.archive-actions .button{width:100%;min-height:34px}
+#roastArchivePanel .archive-column{padding:9px 10px;border-radius:11px}
+#roastArchivePanel .archive-heading{min-height:32px}
+#roastArchivePanel .archive-heading strong{font-size:10px;letter-spacing:.1em}
+#roastArchivePanel .archive-heading strong span{min-width:19px;height:18px;font-size:9px}
+#roastArchivePanel .archive-column-content{margin-top:7px}
+#roastArchivePanel .batch,
+#dataRoastingPanel .batch{padding:8px 9px;border-radius:8px;gap:8px}
+#roastArchivePanel .batch button,
+#dataRoastingPanel .batch button,
+#dataRoastingPanel .local-roast-archive .batch button{
+  min-width:50px;min-height:30px;padding:5px 8px;border-radius:7px;
+  font-size:9px;font-weight:700;line-height:1.1
+}
+#dataRoastingPanel .history-heading .button:hover,
+#roastArchivePanel .button:hover{transform:translateY(-1px);filter:brightness(1.12)}
+#dataRoastingPanel .history-heading .button:active,
+#roastArchivePanel .button:active{transform:translateY(0)}
+@media(max-width:600px){
+  #dataRoastingPanel .history-heading{grid-template-columns:1fr;gap:8px}
+  #dataRoastingPanel .history-heading .archive-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
+  #dataRoastingPanel .history-heading .archive-actions .button{min-height:32px;padding:6px 4px;font-size:9px}
+  #roastArchivePanel>.archive-actions{margin-top:8px}
+  #roastArchivePanel .archive-columns{gap:7px;margin-top:9px}
+  #roastArchivePanel .archive-column{padding:8px 9px}
+}
+@media(max-width:380px){
+  #dataRoastingPanel .history-heading .archive-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #dataRoastingPanel .history-heading .archive-actions #toggleRoastHistory{grid-column:auto}
+  #dataRoastingPanel .history-heading .archive-actions .button{font-size:8px;padding:5px 2px;letter-spacing:0}
+  #roastArchivePanel .archive-toggle{padding:5px 7px;font-size:8px}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
