@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- NitiArtisan 1.3: application update entry point and in-app version identity -->
+<!-- NitiArtisan 1.4.4: Screen 1 layout refinement -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111713">
-  <meta name="dashboard-version" content="1.4">
-  <title>NitiArtisan 1.4</title>
+  <meta name="dashboard-version" content="1.4.5">
+  <title>NitiKopi Roast Dashboard v1.4.5</title>
   <style>
     :root{color-scheme:dark;--bg:#101511;--panel:#191f1a;--line:#2b342d;--muted:#9ba89d;--cream:#f0eadb;--green:#c6f36a;--orange:#ffab65;--cyan:#78dce0;--red:#ef7770}
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 10% -15%,#293728 0,transparent 45%),var(--bg);color:var(--cream);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -58,10 +58,106 @@
 .master-bean-meta span{display:block;color:var(--muted);font-size:8px;letter-spacing:.08em;font-weight:800}
 .master-bean-meta strong{display:block;margin-top:3px;font-size:11px;overflow-wrap:anywhere}
 #masterBeanSelect:disabled{opacity:.65}
-.archive-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.archive-column{min-width:0;background:#111713;border:1px solid var(--line);border-radius:12px;padding:10px}.archive-column.is-collapsed{padding-bottom:10px}.archive-column-content{margin-top:9px;max-height:360px;overflow:auto}.archive-column-content[hidden]{display:none}.archive-column .archive-heading strong{display:flex;align-items:center;gap:7px}.archive-column .archive-heading strong span{display:inline-flex;min-width:22px;height:20px;align-items:center;justify-content:center;border-radius:99px;background:#273329;color:var(--cream);font-size:10px;padding:0 6px}.archive-column .batch{align-items:flex-start}.archive-column .batch>div:last-child{flex:0 0 auto}.archive-column .batch button{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:10px}.archive-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.archive-columns{grid-template-columns:minmax(0,1fr)}}
-    .app-update-panel{margin:14px 0 0;padding:13px 15px;border-color:#46553e;background:linear-gradient(145deg,#202c20,#171e18)}.app-update-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.08em}.app-update-summary::-webkit-details-marker{display:none}.app-update-summary small{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0}.app-update-chevron{flex:0 0 auto;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--cream);font-size:10px}.app-update-panel[open] .app-update-chevron{font-size:0}.app-update-panel[open] .app-update-chevron:after{content:"MINIMIZE";font-size:10px}.app-update-content{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.app-update-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.app-update-description{margin-top:3px;color:var(--muted);font-size:11px}.app-update-button{flex:0 0 auto;min-width:138px}.app-update-status{margin:8px 0 0;color:var(--muted);font-size:11px;min-height:1.4em}.app-update-status[data-state="error"]{color:var(--red)}@media(max-width:430px){.app-update-panel{padding:11px}.app-update-row{align-items:flex-start;flex-direction:column}.app-update-button{width:100%}}
+.archive-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.archive-column{min-width:0;background:#111713;border:1px solid var(--line);border-radius:12px;padding:10px}.archive-column.is-collapsed{padding-bottom:10px}.archive-column-content{margin-top:9px;max-height:360px;opacity:1;overflow:auto;transition:max-height .32s cubic-bezier(.2,.7,.2,1),opacity .22s ease,margin-top .32s cubic-bezier(.2,.7,.2,1);will-change:max-height,opacity}.archive-column.is-collapsed .archive-column-content{max-height:0;opacity:0;margin-top:0;overflow:hidden;pointer-events:none}.archive-column-content[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.archive-column-content{transition:none;will-change:auto}}.archive-column .archive-heading strong{display:flex;align-items:center;gap:7px}.archive-column .archive-heading strong span{display:inline-flex;min-width:22px;height:20px;align-items:center;justify-content:center;border-radius:99px;background:#273329;color:var(--cream);font-size:10px;padding:0 6px}.archive-column .batch{align-items:flex-start}.archive-column .batch>div:last-child{flex:0 0 auto}.archive-column .batch button{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:10px}.archive-actions{display:flex;gap:8px;flex-wrap:wrap}@media(max-width:600px){.archive-columns{grid-template-columns:minmax(0,1fr)}}
     .archive-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.archive-heading strong{font-size:12px;letter-spacing:.12em;color:var(--green)}#roastArchiveContent[hidden]{display:none}.archive-collapsed{padding-bottom:12px}.history-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-heading strong{font-size:12px;letter-spacing:.12em;color:var(--green)}#roastHistoryContent[hidden]{display:none}.history-collapsed{padding-bottom:12px}.history-heading .button{flex:0 0 auto}.history-heading{align-items:flex-start}.history-heading .archive-actions{justify-content:flex-end}.local-roast-archive{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.local-roast-archive .archive-status{font-size:10px;color:var(--muted);margin:7px 0}
-</style>
+
+    /* NitiArtisan 1.4.4 — Screen 1 layout polish only. Screen 2/dashboard side panels remain untouched. */
+    /* Screen 1 compact panels: arrow toggle */
+    .screen1-collapse-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;min-width:0}
+    .screen1-collapse-title{margin:0;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .screen1-collapse-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:32px;border:1px solid var(--line);border-radius:9px;background:#111713;color:var(--green);font:700 18px/1 system-ui;cursor:pointer}
+    .screen1-collapse-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .screen1-collapse-content[hidden]{display:none!important}
+    .grid>section{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .grid>section>.panel:first-child{display:flex;flex-direction:column;gap:14px;min-width:0;padding:clamp(14px,2vw,20px)}
+    .grid>section>.panel:first-child>.hero,
+    .grid>section>.panel:first-child>.roast-input-panel,
+    .grid>section>.panel:first-child>.controls,
+    .grid>section>.panel:first-child>.metrics{grid-column:auto;margin:0}
+    .grid>section>.panel,
+    .grid>section>section.panel{margin:0;min-width:0}
+    .grid>section .hero{align-items:center;padding:2px 0 8px;border-bottom:1px solid var(--line)}
+    .grid>section .timer{font-size:clamp(46px,7vw,76px);line-height:1;letter-spacing:-.055em}
+    .grid>section .phase-now{min-width:112px;padding:10px 12px;border:1px solid #344333;border-radius:12px;background:#111713}
+    .grid>section .phase-now strong{font-size:clamp(17px,2.4vw,22px)}
+    .grid>section .roast-input-panel{margin:0;padding:13px;border:1px solid #354236;border-radius:14px;background:#141b15}
+    .grid>section .roast-input-content{display:flex;flex-direction:column;gap:12px;max-height:none;overflow:visible}
+    .grid>section .roast-input-panel:not(.is-collapsed) .roast-input-content{max-height:none;overflow:visible}
+    .grid>section .master-config{padding:11px 12px}
+    .grid>section .master-config-fields{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+    .grid>section .master-config-fields label{min-width:0}
+    .grid>section .master-config-fields label:first-child{grid-column:1/-1}
+    .grid>section .master-config-actions{grid-column:1/-1}
+    .grid>section .master-config-fields .small-note{grid-column:1/-1;margin-top:0}
+    .grid>section .origin-wrap{margin:0}
+    .grid>section .origin-wrap label{min-height:0}
+    .grid>section .origin-wrap select{width:100%;min-width:0;min-height:44px;padding:11px 12px;font-size:13px}
+    .grid>section .master-bean-meta{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+    .grid>section .master-bean-meta>div{padding:9px;min-width:0}
+    .grid>section .master-bean-meta span{font-size:9px}
+    .grid>section .master-bean-meta strong{font-size:12px;line-height:1.35}
+    .grid>section .roast-input-content .bean-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .grid>section .roast-input-content .bean-grid .bean-field:nth-child(n){grid-column:auto;grid-row:auto;min-width:0}
+    .grid>section .roast-input-content .bean-grid .bean-field:first-child{grid-column:1/-1}
+    .grid>section .bean-field input{min-height:43px}
+    .grid>section .saved-input-actions{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.8fr));gap:8px}
+    .grid>section .saved-input-actions .button{min-height:40px;padding:9px 8px}
+    .grid>section>.panel:first-child>.controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+    .grid>section>.panel:first-child>.controls .button{min-height:46px}
+    .grid>section>.panel:first-child>.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .grid>section>.panel:first-child>.metrics .metric{min-width:0;padding:11px}
+    .grid>section>.panel:first-child>.metrics .metric strong{font-size:clamp(18px,2.5vw,27px);overflow-wrap:anywhere}
+    .grid>section #manualControlPanel{padding:16px}
+    .grid>section .manual-control-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .grid>section .manual-control-group{min-width:0;padding:12px;background:#111713;border:1px solid #2b342d;border-radius:12px}
+    .grid>section .manual-control-group>label{display:block;margin-bottom:9px;color:var(--muted);font-size:10px;letter-spacing:.1em;font-weight:800}
+    .grid>section .manual-control-inputs{display:grid;grid-template-columns:minmax(0,1fr) 76px;align-items:center;gap:9px}
+    .grid>section .manual-control-inputs input[type=range]{width:100%;min-width:0;accent-color:var(--green)}
+    .grid>section .manual-control-inputs input[type=number]{width:100%;min-width:0;background:#191f1a;color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:12px}
+    .grid>section .manual-control-save{width:100%;margin-top:10px}
+    .grid>section .results-panel{padding:16px}
+    .grid>section .yield-field{max-width:100%}
+    .grid>section .result-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .grid>section .result{min-width:0;padding:11px}
+    .grid>section .result strong{overflow-wrap:anywhere}
+    .grid>section .profile-result{padding:13px}
+    .grid>section .chart-panel{padding:15px}
+    .grid>section .chart-wrap{height:clamp(230px,34vw,340px)}
+    .grid>section .aroma-log-panel{padding:15px}
+    .grid>section .aroma-capture{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+    .grid>section .aroma-capture>div{min-width:0}
+    .grid>section .aroma-capture input{min-height:43px}
+    @media(max-width:760px){
+      .grid>section{gap:12px}
+      .grid>section>.panel:first-child{gap:12px;padding:14px}
+      .grid>section .master-config-fields{grid-template-columns:minmax(0,1fr)}
+      .grid>section .master-config-fields label:first-child,
+      .grid>section .master-config-actions,
+      .grid>section .master-config-fields .small-note{grid-column:auto}
+      .grid>section>.panel:first-child>.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid>section .chart-wrap{height:260px}
+    }
+    @media(max-width:520px){
+      .grid>section .hero{align-items:flex-end}
+      .grid>section .phase-now{min-width:98px;padding:8px 9px}
+      .grid>section .timer{font-size:clamp(42px,13vw,60px)}
+      .grid>section .master-bean-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid>section .saved-input-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .grid>section .saved-profile-picker{grid-column:1/-1}
+      .grid>section .saved-input-actions .button{font-size:10px}
+      .grid>section .manual-control-groups{grid-template-columns:minmax(0,1fr)}
+      .grid>section .manual-control-inputs{grid-template-columns:minmax(0,1fr) 82px}
+      .grid>section .aroma-capture{grid-template-columns:minmax(0,1fr)}
+      .grid>section .aroma-capture .button{width:100%}
+    }
+    @media(max-width:360px){
+      .grid>section .roast-input-content .bean-grid{grid-template-columns:minmax(0,1fr)}
+      .grid>section .roast-input-content .bean-grid .bean-field:first-child{grid-column:auto}
+      .grid>section .master-bean-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid>section>.panel:first-child>.controls{grid-template-columns:minmax(0,1fr)}
+    }
+
+  </style>
 <style>
     .roast-input-summary{display:block}.manual-controls-panel{margin-top:14px}.manual-control-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}.manual-control-group label{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;font-weight:700}.manual-control-inputs{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;gap:10px;margin-top:6px}.manual-control-inputs input[type=range]{width:100%;accent-color:var(--green)}.manual-control-inputs input[type=number]{width:100%;min-width:0;background:#111713;color:var(--cream);border:1px solid var(--line);border-radius:9px;padding:9px 8px;font:inherit;font-size:13px;font-variant-numeric:tabular-nums}.manual-control-save{margin-top:8px}.manual-control-save:disabled,.manual-control-inputs input:disabled{opacity:.4}.manual-control-note{margin-top:12px;color:var(--muted);font-size:10px;letter-spacing:.08em;font-weight:700}
     .manual-control-entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:9px 10px;background:#111713;border:1px solid #252e27;border-radius:10px;font-size:12px}.manual-control-entry .time{color:var(--green);font-variant-numeric:tabular-nums;font-weight:700}
@@ -279,214 +375,10 @@
 .batch-edit-dialog .controls{display:flex;gap:8px;margin-top:14px}
 .batch-edit-dialog .controls .button{flex:1}
 @media(max-width:430px){.batch-edit-dialog{padding:14px}.batch-edit-fields{grid-template-columns:1fr}.batch-edit-dialog .result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<style id="nitiartisan-archive-controls-polish">
-  /* Consistent touch targets and clear hierarchy for archive actions. */
-  #roastArchivePanel > .archive-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:10px}
-  #syncRoastArchive{width:100%;min-height:42px;padding:10px 14px;border-radius:10px;font-size:12px;letter-spacing:.04em}
-  .history-heading{display:flex;flex-direction:column;align-items:stretch;gap:9px}
-  .history-heading strong{font-size:12px;line-height:1.3}
-  .history-heading .archive-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:0}
-  .history-heading .archive-actions .button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:40px;padding:8px 5px;border-radius:9px;font-size:10px;line-height:1.15;white-space:normal;text-align:center}
-  .archive-column .batch{align-items:center;gap:9px}
-  .archive-column .batch>div:first-child,.local-roast-archive .batch>div:first-child{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}
-  .archive-column .batch>div:last-child,.local-roast-archive .batch>div:last-child{display:flex;flex:0 1 auto;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;min-width:0}
-  .archive-column .batch button,.local-roast-archive .batch button,.batches .batch button{display:inline-flex;align-items:center;justify-content:center;min-width:58px;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#202a22;color:var(--green);font-size:10px;font-weight:750;line-height:1.1;white-space:nowrap;touch-action:manipulation}
-  .archive-column .batch button:disabled,.local-roast-archive .batch button:disabled,.batches .batch button:disabled{opacity:.38;color:var(--muted);border-style:dashed}
-  .archive-column .batch button:focus-visible,.local-roast-archive .batch button:focus-visible,.history-heading .button:focus-visible,#syncRoastArchive:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-  .archive-toggle{min-width:82px}
-  #batchEditPanel .controls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(90px,.7fr);gap:8px}
-  #batchEditPanel .controls .button{min-height:42px;padding:9px 10px;font-size:11px}
-  @media(max-width:380px){
-    .history-heading .archive-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .history-heading .archive-actions #toggleRoastHistory{grid-column:1/-1}
-    .archive-column .batch,.local-roast-archive .batch{align-items:stretch;flex-direction:column}
-    .archive-column .batch>div:last-child,.local-roast-archive .batch>div:last-child{width:100%;justify-content:flex-start}
-    .archive-column .batch button,.local-roast-archive .batch button{flex:1 1 86px}
-  }
-</style>
-
-<style id="nitiartisan-data-roasting-unified">
-  #dataRoastingPanel{overflow:hidden}
-  #dataRoastingPanel .history-heading{padding-bottom:12px;border-bottom:1px solid var(--line)}
-  #dataRoastingPanel .history-heading>strong{font-size:13px;letter-spacing:.14em}
-  #dataRoastingPanel #roastHistoryContent{display:flex;flex-direction:column;gap:0}
-  #dataRoastingPanel #roastHistoryContent[hidden]{display:none}
-  #dataRoastingPanel .data-roasting-section{min-width:0}
-  #dataRoastingPanel .data-roasting-subheading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px}
-  #dataRoastingPanel .data-roasting-subheading strong{font-size:10px;line-height:1.35;letter-spacing:.12em;color:var(--muted)}
-  #dataRoastingPanel .roast-batch-section .batches{margin-top:0}
-  #dataRoastingPanel .local-roast-archive{margin-top:12px;padding-top:4px;border-top:1px solid var(--line)}
-  #dataRoastingPanel .local-roast-archive .archive-status{margin:2px 0 8px}
-  #dataRoastingPanel .local-roast-archive .batches{margin-top:0}
-</style>
-
-<style id="layout1-bottom-polish">
-/* Layout 1 · compact and aligned bottom actions */
-.start-view .start-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.start-view .start-actions .button{min-height:38px;padding:8px 12px;border-radius:9px;font-size:10px;letter-spacing:.045em;line-height:1.15}
-.start-view #startMonitoringButton{box-shadow:0 3px 10px #9caf6a22}
-#dataRoastingPanel .history-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
-#dataRoastingPanel .history-heading>strong{font-size:11px;letter-spacing:.13em}
-#dataRoastingPanel .history-heading .archive-actions{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:6px;margin:0}
-#dataRoastingPanel .history-heading .archive-actions .button,
-#roastArchivePanel>.archive-actions .button,
-#roastArchivePanel .archive-toggle{
-  display:inline-flex;align-items:center;justify-content:center;min-width:0;min-height:32px;
-  padding:6px 9px;border-radius:8px;font-size:9px;font-weight:750;letter-spacing:.035em;
-  line-height:1.1;white-space:nowrap;box-shadow:none
-}
-#dataRoastingPanel .history-heading .archive-actions .button{background:#202a22;border-color:#39463a;color:var(--cream)}
-#dataRoastingPanel .history-heading .archive-actions #toggleRoastHistory{color:var(--green);border-color:#526344}
-#roastArchivePanel>.archive-actions .button{width:100%;min-height:34px}
-#roastArchivePanel .archive-column{padding:9px 10px;border-radius:11px}
-#roastArchivePanel .archive-heading{min-height:32px}
-#roastArchivePanel .archive-heading strong{font-size:10px;letter-spacing:.1em}
-#roastArchivePanel .archive-heading strong span{min-width:19px;height:18px;font-size:9px}
-#roastArchivePanel .archive-column-content{margin-top:7px}
-#roastArchivePanel .batch,
-#dataRoastingPanel .batch{padding:8px 9px;border-radius:8px;gap:8px}
-#roastArchivePanel .batch button,
-#dataRoastingPanel .batch button,
-#dataRoastingPanel .local-roast-archive .batch button{
-  min-width:50px;min-height:30px;padding:5px 8px;border-radius:7px;
-  font-size:9px;font-weight:700;line-height:1.1
-}
-#dataRoastingPanel .history-heading .button:hover,
-#roastArchivePanel .button:hover{transform:translateY(-1px);filter:brightness(1.12)}
-#dataRoastingPanel .history-heading .button:active,
-#roastArchivePanel .button:active{transform:translateY(0)}
-@media(max-width:600px){
-  #dataRoastingPanel .history-heading{grid-template-columns:1fr;gap:8px}
-  #dataRoastingPanel .history-heading .archive-actions{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:6px}
-  #dataRoastingPanel .history-heading .archive-actions .button{min-height:32px;padding:6px 4px;font-size:9px}
-  #roastArchivePanel>.archive-actions{margin-top:8px}
-  #roastArchivePanel .archive-columns{gap:7px;margin-top:9px}
-  #roastArchivePanel .archive-column{padding:8px 9px}
-}
-@media(max-width:380px){
-  #dataRoastingPanel .history-heading .archive-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #dataRoastingPanel .history-heading .archive-actions #toggleRoastHistory{grid-column:auto}
-  #dataRoastingPanel .history-heading .archive-actions .button{font-size:8px;padding:5px 2px;letter-spacing:0}
-  #roastArchivePanel .archive-toggle{padding:5px 7px;font-size:8px}
-}
-</style>
-
-
-<style id="layout1-archive-panel-flow-fix">
-/* Keep Google Drive sync and Data Roasting as separate, full-width stacked panels. */
-.start-view > #roastArchivePanel,
-.start-view > #dataRoastingPanel{
-  position:relative!important;
-  inset:auto!important;
-  display:block!important;
-  float:none!important;
-  clear:both!important;
-  width:100%!important;
-  min-width:0!important;
-  max-width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  margin:14px 0 0!important;
-  transform:none!important;
-  flex:none!important;
-  align-self:stretch!important;
-  box-sizing:border-box!important;
-}
-.start-view > #roastArchivePanel{order:1}
-.start-view > #dataRoastingPanel{order:2}
-.start-view > #roastArchivePanel *,
-.start-view > #dataRoastingPanel *{min-width:0;box-sizing:border-box}
-.start-view > #roastArchivePanel .archive-columns,
-.start-view > #dataRoastingPanel .history-heading,
-.start-view > #dataRoastingPanel .archive-actions{max-width:100%}
-@media(max-width:600px){
-  .start-view > #roastArchivePanel,
-  .start-view > #dataRoastingPanel{margin-top:12px!important}
-}
-</style>
-
-
-<style id="layout1-panel-spacing-scroll">
-/* Layout 1: accordion panels follow the MASTER GREENBEAN pattern. */
-.start-view{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  gap:14px!important;
-}
-.start-view > #roastArchivePanel,
-.start-view > #dataRoastingPanel{
-  order:initial!important;
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-  margin:0!important;
-  position:relative!important;
-  inset:auto!important;
-  float:none!important;
-  clear:both!important;
-  transform:none!important;
-  flex:0 0 auto!important;
-  align-self:stretch!important;
-}
-#roastArchivePanel > summary,
-#dataRoastingPanel > summary,
-#appUpdatePanel > summary{
-  cursor:pointer;
-  list-style:none;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  color:var(--green);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:.1em;
-}
-#roastArchivePanel > summary::-webkit-details-marker,
-#dataRoastingPanel > summary::-webkit-details-marker,
-#appUpdatePanel > summary::-webkit-details-marker{display:none}
-#roastArchivePanel > summary:after,
-#dataRoastingPanel > summary:after,
-#appUpdatePanel > summary:after{content:'＋';font-size:15px;line-height:1}
-#roastArchivePanel[open] > summary:after,
-#dataRoastingPanel[open] > summary:after,
-#appUpdatePanel[open] > summary:after{content:'−'}
-#roastArchivePanel .archive-columns{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr)!important;
-  gap:9px!important;
-  margin-top:10px!important;
-}
-#roastArchivePanel .archive-column{width:100%!important;min-width:0!important}
-#roastArchivePanel .archive-column-content{max-height:none!important;overflow:visible!important}
-#roastArchivePanel .archive-column-content[hidden],
-#dataRoastingPanel #roastHistoryContent[hidden]{display:none!important}
-#dataRoastingPanel #roastHistoryContent{display:block!important;max-height:none!important;overflow:visible!important}
-#dataRoastingPanel #roastHistoryContent[hidden]{display:none!important}
-#dataRoastingPanel .history-heading{min-width:0;flex-wrap:wrap}
-#dataRoastingPanel .history-heading .archive-actions{min-width:0;flex-wrap:wrap}
-#roastArchivePanel .archive-heading,#dataRoastingPanel .history-heading{gap:8px}
-.app-update-summary{list-style:none;cursor:pointer}
-.app-update-summary::-webkit-details-marker{display:none}
-@media(max-width:600px){.start-view{gap:12px!important}}
-</style>
-
-<style id="layout1-accordion-summary-polish">
-#roastArchivePanel,#dataRoastingPanel,#appUpdatePanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel, #151b16)}
-#roastArchivePanel > summary,#dataRoastingPanel > summary{min-height:22px}
-.sync-summary-counts,.history-summary-count{color:var(--muted);font-size:9px;letter-spacing:.06em;font-weight:700;white-space:nowrap}
-.sync-summary-counts b,.history-summary-count b{color:var(--cream);font-variant-numeric:tabular-nums}
-.sync-google-content{margin-top:10px}
-.history-import-actions{margin:0 0 12px;display:flex;gap:7px;flex-wrap:wrap}
-#appUpdatePanel > summary{min-height:22px}
-</style>
-</head>
+</style></head>
 <body>
 <main class="app">
-  <header class="top"><div class="brand-lockup"><canvas id="logo" class="logo" width="88" height="80" aria-label="NitiKopi Roastery logo"></canvas><div><div class="brand">nitikopi roastery</div><div class="sub">NITIARTISAN · V1.4</div></div></div><div class="header-right"><div class="wib-clock"><div id="wibTime">--:--:--</div><span id="wibDate">--/--/----</span></div><div id="connection-state" class="state">Disconnected</div></div></header>
-  
+  <header class="top"><div class="brand-lockup"><canvas id="logo" class="logo" width="88" height="80" aria-label="NitiKopi Roastery logo"></canvas><div><div class="brand">nitikopi roastery</div><div class="sub">ROAST MONITOR · V1.3.9</div></div></div><div class="header-right"><div class="wib-clock"><div id="wibTime">--:--:--</div><span id="wibDate">--/--/----</span></div><div id="connection-state" class="state">Disconnected</div></div></header>
   <div class="grid">
     <section>
       <div class="panel">
@@ -526,11 +418,10 @@
        <div class="panel"><div class="eyebrow">WebSocket <a id="otaLink" class="ota-link" href="#" target="_blank" rel="noopener">Firmware OTA</a></div><div class="settings" id="hostSettings"><input id="host" value="" placeholder="ESP32 address (auto from ESP32 page)" aria-label="ESP32 host"><button id="connect" class="button subtle">Connect</button></div><p class="small-note">Connect to the active ESP32 host on WebSocket port 81. Auto-reconnect every 2 seconds.</p><div class="ws-diagnostics" aria-live="polite"><dl><dt>Status</dt><dd id="wsDiagStatus">DISCONNECTED</dd><dt>Last frame</dt><dd id="wsDiagFrameTime">Never</dd><dt>BT</dt><dd id="wsDiagBT">KOSONG</dd><dt>ET</dt><dd id="wsDiagET">KOSONG</dd></dl><pre id="ws-log" aria-label="WebSocket diagnostics log">WebSocket belum dimulai.</pre></div><div class="settings"><button id="exportWsLog" class="button subtle" type="button">Download diagnostics + WebSocket log</button></div></div>
        <section id="maintenanceUploader" class="maintenance-uploader" hidden aria-live="polite"><h3>Maintenance upload</h3><p>Jendela pemeliharaan aktif. Pilih file dashboard HTML yang akan diunggah.</p><div class="upload-row"><input id="dashboardFile" type="file" accept=".html,text/html" aria-label="Dashboard HTML file"><span id="maintenanceCountdown" class="countdown">Terkunci</span><button id="uploadDashboard" class="button subtle" type="button" disabled>Upload dashboard</button></div><div id="uploadStatus" class="upload-status"></div></section>
       <div class="panel"><div class="eyebrow">Saved batches</div><div id="batches" class="batches"><div class="empty">Finished batches appear here.</div></div></div>
-      <div class="panel" id="roastArchivePanel"><div class="archive-actions"><button id="syncRoastArchive" class="button primary" type="button">SYNC GOOGLE</button></div><p id="roastArchiveStatus" class="archive-status" aria-live="polite">PDF dan JSON disinkronkan melalui daftar serta ID file masing-masing.</p><div class="archive-columns"><section class="archive-column is-collapsed" id="archivePdfPanel"><header class="archive-heading"><strong>ARSIP PDF <span id="archivePdfCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchivePdfFiles" hidden><div class="empty">Tekan SYNC GOOGLE untuk membaca PDF.</div></div></section><section class="archive-column is-collapsed" id="archiveJsonPanel"><header class="archive-heading"><strong>ARSIP JSON <span id="archiveJsonCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchiveJsonFiles" hidden><div class="empty">Tekan SYNC GOOGLE untuk membaca JSON.</div></div></section></div></div>
+      <div class="panel" id="roastArchivePanel"><div class="archive-actions"><button id="uploadGdriveButton" class="button primary" type="button">UPLOAD GDRIVE</button><button id="checkAppUpdate" class="button subtle" type="button">CEK UPDATE APP</button></div><p id="appUpdateStatus" class="archive-status" aria-live="polite">Pembaruan aplikasi dapat diperiksa dari sini.</p><p id="roastArchiveStatus" class="archive-status" aria-live="polite">Tombol ini hanya mengunggah PDF dan JSON final ke Google Drive. Tidak membaca atau mengunduh file dari Drive.</p><div class="archive-columns"><section class="archive-column is-collapsed" id="archivePdfPanel"><header class="archive-heading"><strong>UPLOAD PDF <span id="archivePdfCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchivePdfFiles"><div class="empty">Riwayat status upload PDF.</div></div></section><section class="archive-column is-collapsed" id="archiveJsonPanel"><header class="archive-heading"><strong>UPLOAD JSON <span id="archiveJsonCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchiveJsonFiles"><div class="empty">Riwayat status upload JSON.</div></div></section></div></div>
     </aside>
   </div>
-<div class="batch-edit-overlay" id="batchEditPanel" hidden role="dialog" aria-modal="true" aria-labelledby="batchEditTitle"><div class="batch-edit-dialog"><div class="batch-edit-header"><div><div class="eyebrow">RIWAYAT ROASTING</div><h2 id="batchEditTitle">EDIT PDF ROASTING</h2></div><button id="closeEditButton" class="button subtle" type="button" aria-label="Tutup">✕</button></div><div class="batch-edit-fields"><div class="bean-field"><label for="editOrigin">ORIGIN / GREENBEAN</label><input id="editOrigin" type="text" autocomplete="off"></div><div class="bean-field"><label for="editGreenWeightDisplay">GREENBEAN WEIGHT (g)</label><input id="editGreenWeightDisplay" type="number" min="0" step="0.1" inputmode="decimal"></div><div class="bean-field"><label for="editMoistureDisplay">MOISTURE (%)</label><input id="editMoistureDisplay" type="number" min="0" max="100" step="0.1" inputmode="decimal"></div><div class="bean-field"><label for="editDensityDisplay">DENSITY (g/L)</label><input id="editDensityDisplay" type="number" min="0" step="0.1" inputmode="decimal"></div><div class="bean-field"><label for="editYieldWeight">ROASTBEAN WEIGHT / ACTUAL YIELD (g)</label><input id="editYieldWeight" type="number" min="0" step="0.1" inputmode="decimal"></div><div class="bean-field"><label for="editProfileSelect">ROAST PROFILE</label><select id="editProfileSelect"><option value="LIGHT">LIGHT</option><option value="MEDIUM">MEDIUM</option><option value="DARK">DARK</option></select></div></div><div class="bean-field" style="margin-top:10px"><label for="editNotes">CATATAN ROASTING</label><textarea id="editNotes" rows="3" placeholder="Catatan roasting; satu catatan per baris"></textarea></div><div class="bean-field" style="margin-top:10px"><label for="editCurveJson">MARKER &amp; DATA KURVA (JSON)</label><textarea id="editCurveJson" rows="5" spellcheck="false" placeholder='{"events":[],"points":[]}'></textarea><small class="small-note">Data marker dan kurva yang tersedia dari JSON pasangan akan dimuat di sini. Format harus berupa JSON valid.</small></div><div class="result-grid"><div class="result"><span>GREENBEAN</span><strong id="editResultBean">-- g</strong></div><div class="result"><span>ROASTBEAN / YIELD</span><strong id="editResultYield">-- g</strong></div><div class="result"><span>WEIGHT LOSS</span><strong id="editResultLossG">-- g</strong></div><div class="result"><span>SUSUT</span><strong id="editResultLossPct">-- %</strong></div></div><div class="profile-result"><span>ROAST PROFILE</span><strong id="editProfile">--</strong><small>Profil dihitung dari susut, tetapi dapat dikoreksi manual.</small></div><div class="controls"><button id="saveEditButton" class="button primary" type="button">SIMPAN &amp; BUAT PDF REVISI</button><button id="cancelEditButton" class="button subtle" type="button">BATAL</button></div><div id="editHint" class="small-note" aria-live="polite"></div></div></div><details id="appUpdatePanel" class="panel app-update-panel"><summary class="app-update-summary"><span><strong>PEMERIKSAAN UPDATE · NITIARTISAN V1.4</strong><small>Periksa versi aplikasi terbaru</small></span><span class="app-update-chevron">BUKA</span></summary><div class="app-update-content"><div class="app-update-row"><div><div class="eyebrow">NITIARTISAN · VERSI 1.4</div><div class="app-update-description">Aplikasi roasting dan monitoring NitiKopi</div></div><button id="checkAppUpdate" class="button primary app-update-button" type="button">PERIKSA UPDATE</button></div><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite">Versi aplikasi: 1.4 · Tekan PERIKSA UPDATE untuk mencari pembaruan.</p></div></details>
-</main>
+<div class="batch-edit-overlay" id="batchEditPanel" hidden role="dialog" aria-modal="true" aria-labelledby="batchEditTitle"><div class="batch-edit-dialog"><div class="batch-edit-header"><div><div class="eyebrow">RIWAYAT ROASTING</div><h2 id="batchEditTitle">EDIT PDF ROASTING</h2></div><button id="closeEditButton" class="button subtle" type="button" aria-label="Tutup">✕</button></div><div class="batch-edit-fields"><div class="bean-field"><label for="editOrigin">ORIGIN / NAMA GREENBEAN</label><input id="editOrigin" type="text" required></div><div class="bean-field"><label for="editGreenWeightDisplay">GREENBEAN WEIGHT (g)</label><input id="editGreenWeightDisplay" type="number" min="0.1" step="0.1" required></div><div class="bean-field"><label for="editMoistureDisplay">MOISTURE (%)</label><input id="editMoistureDisplay" type="number" min="0" max="100" step="0.1" required></div><div class="bean-field"><label for="editDensityDisplay">DENSITY (g/L)</label><input id="editDensityDisplay" type="number" min="0.1" step="1" required></div><div class="bean-field"><label for="editYieldWeight">ROASTBEAN WEIGHT / YIELD (g)</label><input id="editYieldWeight" type="number" min="0.1" step="0.1" inputmode="decimal" required></div><div class="bean-field"><label for="editProfileSelect">ROAST PROFILE</label><select id="editProfileSelect"><option value="LIGHT">LIGHT</option><option value="MEDIUM">MEDIUM</option><option value="DARK">DARK</option></select></div></div><div class="result-grid"><div class="result"><span>GREENBEAN</span><strong id="editResultBean">-- g</strong></div><div class="result"><span>ROASTBEAN / YIELD</span><strong id="editResultYield">-- g</strong></div><div class="result"><span>WEIGHT LOSS</span><strong id="editResultLossG">-- g</strong></div><div class="result"><span>SUSUT</span><strong id="editResultLossPct">-- %</strong></div></div><div class="profile-result"><span>ROAST PROFILE</span><strong id="editProfile">--</strong><small>Otomatis mengikuti persentase susut. Bisa diubah manual.</small></div><div class="controls"><button id="saveEditButton" class="button primary" type="button">SIMPAN &amp; BUAT PDF REVISI</button><button id="cancelEditButton" class="button subtle" type="button">BATAL</button></div><div id="editHint" class="small-note" aria-live="polite"></div></div></div></main>
 <script>
 (()=>{
   const WS_LOG_KEY='nitikopiWsDiagnosticLog',WS_LOG_LIMIT=1000;
@@ -561,8 +452,6 @@
   wsDiag('page initialized',{connectionHost});
   let etResetPending=false,etResetTimeout=null,etResetSocket=null,etResetResponseHandler=null,etResetCloseHandler=null,etResetErrorHandler=null;
   let readings={BT:null,ET:null,DBT:null,DET:null},points=[],markers=[],rorHistory=[],prediction={BT:[],ET:[]},batches=JSON.parse(localStorage.getItem('nitikopiBatches')||'[]');
-  let drivePdfArchiveFiles=[];try{const cachedDrivePdfs=JSON.parse(localStorage.getItem('nitikopiDrivePdfFiles')||'[]');if(Array.isArray(cachedDrivePdfs))drivePdfArchiveFiles=cachedDrivePdfs;}catch(_){drivePdfArchiveFiles=[];}
-  let driveJsonArchiveFiles=[];try{const cachedDriveJson=JSON.parse(localStorage.getItem('nitikopiDriveJsonFiles')||'[]');if(Array.isArray(cachedDriveJson))driveJsonArchiveFiles=cachedDriveJson;}catch(_){driveJsonArchiveFiles=[];}
   let activeBatch=null,phaseIndex=0;
 
 let referenceBatchData=null;
@@ -596,7 +485,7 @@ loadBatchCounters();
   function median(values){const sorted=values.slice().sort((a,b)=>a-b);return sorted[Math.floor(sorted.length/2)];}
   function tpSampleFromReading(){return {bt:readings.BT,et:readings.ET,dbt:readings.DBT,det:readings.DET,t:curveElapsed(),elapsed:elapsed(),timestamp:new Date().toISOString()};}
   function evaluateTurningPoint(sample){if(!activeBatch||!running||phaseIndex!==1||activeBatch.tp||tpDetector.detected||!Number.isFinite(sample.bt))return;const previous=tpDetector.samples[tpDetector.samples.length-1];if(previous&&sample.t-previous.t>TP_CONFIG.maxSampleGapSeconds){tpDetector=resetTpDetector();}tpDetector.samples.push(sample);if(tpDetector.samples.length>TP_CONFIG.smoothingSamples+4)tpDetector.samples.shift();const recent=tpDetector.samples.slice(-TP_CONFIG.smoothingSamples),smoothed=median(recent.map(item=>item.bt)),previousSmoothed=tpDetector.samples.length>TP_CONFIG.smoothingSamples?median(tpDetector.samples.slice(-TP_CONFIG.smoothingSamples-1,-1).map(item=>item.bt)):null;const current={...sample,smoothed};if(previousSmoothed===null)return;
-    if(!tpDetector.descending){if(smoothed<previousSmoothed-.2){tpDetector.declineCount++;}else if(smoothed>previousSmoothed+.2){tpDetector.declineCount=0;}if(tpDetector.declineCount>=TP_CONFIG.minDeclineSamples){tpDetector.descending=true;tpDetector.declineStartBt=previousSmoothed;tpDetector.candidate=current;tpDetector.riseCount=0;}return;}
+    if(!tpDetector.descending){if(smoothed<previousSmoothed-.1){tpDetector.declineCount++;}else if(smoothed>previousSmoothed+.1){tpDetector.declineCount=0;}if(tpDetector.declineCount>=TP_CONFIG.minDeclineSamples){tpDetector.descending=true;tpDetector.declineStartBt=previousSmoothed;tpDetector.candidate=current;tpDetector.riseCount=0;}return;}
     if(!tpDetector.candidate||smoothed<tpDetector.candidate.smoothed-.1){tpDetector.candidate=current;tpDetector.riseCount=0;return;}
     const sampleInterval=Math.max(.25,sample.t-(previous?.t??sample.t)),minRiseStep=Math.max(.05,.05*sampleInterval);if(smoothed>=tpDetector.candidate.smoothed+TP_CONFIG.minRiseC&&smoothed>previousSmoothed+minRiseStep){tpDetector.riseCount++;}else if(smoothed<previousSmoothed-minRiseStep){tpDetector.riseCount=0;}
     const candidate=tpDetector.candidate;if(tpDetector.riseCount>=TP_CONFIG.riseConfirmSamples&&candidate&&candidate.elapsed>=TP_CONFIG.minElapsedSeconds&&candidate.smoothed<=tpDetector.declineStartBt-TP_CONFIG.minDropC){tpDetector.detected=true;activeBatch.tp={seconds:candidate.elapsed,curveSeconds:candidate.t,timestamp:candidate.timestamp,BT:candidate.bt,ET:candidate.et};recordPhase(phaseIndex,candidate);wsDiag('automatic TP detected',{BT:candidate.bt,elapsed:clock(candidate.elapsed),confirmSamples:tpDetector.riseCount});}
@@ -644,94 +533,60 @@ loadBatchCounters();
   const masterApiPending=new Map();let masterApiRequestCounter=0;
   window.__onMasterApiResponse=function(id,body,error){const pending=masterApiPending.get(String(id));if(!pending)return;masterApiPending.delete(String(id));if(error){pending.reject(new Error(error));return;}try{pending.resolve(JSON.parse(body));}catch(parseError){pending.reject(new Error('Respons Apps Script bukan JSON: '+parseError.message));}};
   function requestMasterApi(url){if(window.AndroidMasterApi&&typeof window.AndroidMasterApi.get==='function'){return new Promise((resolve,reject)=>{const id='master-'+(++masterApiRequestCounter)+'-'+Date.now();masterApiPending.set(id,{resolve,reject});window.AndroidMasterApi.get(url,id);});}return fetch(url,{method:'GET',mode:'cors',cache:'no-store',headers:{Accept:'application/json'}}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();});}
-  function requestMasterPostApi(payload){const config=JSON.parse(localStorage.getItem(MASTER_CONFIG_KEY)||'{}');if(!config.url||!config.apiKey)throw new Error('Isi URL Apps Script dan API key di MASTER GREENBEAN · KONEKSI.');const body=JSON.stringify({...payload,apiKey:config.apiKey});if(window.AndroidMasterApi&&typeof window.AndroidMasterApi.post==='function'){return new Promise((resolve,reject)=>{const id='drive-'+(++masterApiRequestCounter)+'-'+Date.now();masterApiPending.set(id,{resolve,reject});window.AndroidMasterApi.post(config.url,body,id);});}return fetch(config.url,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body}).then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json();});}
   function archiveConfig(){try{return JSON.parse(localStorage.getItem(MASTER_CONFIG_KEY)||'{}')||{};}catch(_){return {};}}
   function archiveStatus(message,isError=false){const el=$('roastArchiveStatus');if(el){el.textContent=message;el.style.color=isError?'var(--red)':'var(--muted)';}}
-  function renderArchiveItems(items,source){const el=$('roastArchiveFiles');if(!el)return;el.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Tidak ada file arsip yang ditemukan.';el.appendChild(empty);return;}items.forEach(item=>{const row=document.createElement('div');row.className='archive-file';const info=document.createElement('div');const name=document.createElement('strong');name.textContent=item.filename||item.name||'File arsip';const meta=document.createElement('small');meta.textContent=(item.mimeType||item.mime_type||'file')+' · '+(item.bytes?Math.round(item.bytes/1024)+' KB':'ukuran tidak diketahui');info.append(name,meta);const action=document.createElement('button');action.className='button subtle';action.type='button';action.textContent=source==='drive'?'BUKA PDF DRIVE':'BUKA';action.addEventListener('click',async()=>{try{if(source==='drive'){archiveStatus('Mengunduh '+item.filename+' dari Google Drive…');const result=await requestMasterPostApi({action:'get_roast_pdf',fileId:item.fileId});if(result.status!=='ok'||!result.contentBase64)throw new Error(result.message||'PDF tidak dapat diunduh.');if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.savePdf==='function'){NitiKopiAndroid.savePdf(result.contentBase64,result.filename);archiveStatus('PDF dipulihkan ke NitiKopi/Roasting Archive: '+result.filename);}else throw new Error('Pemulihan PDF memerlukan aplikasi Android NitiArtisan.');}else{if(!window.NitiKopiAndroid||typeof NitiKopiAndroid.openArchiveFile!=='function')throw new Error('Buka arsip lokal tersedia di aplikasi Android.');NitiKopiAndroid.openArchiveFile(item.filename);}}catch(error){archiveStatus(error.message,true);}});row.append(info,action);el.appendChild(row);});}
-  window.onNativeLocalArchiveFiles=function(result){const el=$('localRoastArchiveFiles');if(!el)return;if(!result||!result.ok){el.innerHTML='<div class="empty">'+escapeBatchHtml(result?.message||'Gagal membaca arsip lokal.')+'</div>';return;}const files=Array.isArray(result.files)?result.files:[];el.replaceChildren();const valid=files.filter(file=>/\.(pdf|json)$/i.test(file.filename||''));if(!valid.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Belum ada PDF/JSON di arsip lokal.';el.appendChild(empty);}valid.forEach(file=>{const name=String(file.filename||''),isPdf=/\.pdf$/i.test(name);const row=document.createElement('div');row.className='batch';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const meta=document.createElement('span');meta.textContent=(isPdf?'PDF':'JSON')+' LOKAL · '+(file.bytes?Math.max(1,Math.round(file.bytes/1024))+' KB':'ukuran tidak diketahui');info.append(title,document.createElement('br'),meta);const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='6px';const action=document.createElement('button');action.type='button';action.textContent='BUKA';action.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.openArchiveFile==='function')NitiKopiAndroid.openArchiveFile(name);else archiveStatus('Buka file lokal tersedia di aplikasi Android.',true);});actions.appendChild(action);row.append(info,actions);el.appendChild(row);});const count=$('localRoastArchiveCount');if(count)count.textContent=String(valid.length);};
+  window.onNativeLocalArchiveFiles=function(result){const el=$('localRoastArchiveFiles');if(!el)return;if(!result||!result.ok){el.innerHTML='<div class="empty">'+escapeBatchHtml(result?.message||'Gagal membaca arsip lokal.')+'</div>';return;}const files=Array.isArray(result.files)?result.files:[];el.replaceChildren();const valid=files.filter(file=>/\.(pdf|json)$/i.test(file.filename||''));if(!valid.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Belum ada PDF/JSON di arsip lokal.';el.appendChild(empty);}valid.forEach(file=>{const name=String(file.filename||''),isPdf=/\.pdf$/i.test(name);const row=document.createElement('div');row.className='batch';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const meta=document.createElement('span');meta.textContent=(isPdf?'PDF':'JSON')+' LOKAL · '+(file.bytes?Math.max(1,Math.round(file.bytes/1024))+' KB':'ukuran tidak diketahui');info.append(title,document.createElement('br'),meta);const actions=document.createElement('div');actions.style.display='flex';actions.style.gap='6px';if(isPdf){const edit=document.createElement('button');edit.type='button';edit.textContent='EDIT';const matchedIndex=batches.findIndex(batch=>{const bean=batch.greenBean||{},known=batch.driveSync?.pdf?.filename||uniqueFilename([bean.type||bean.jenis,batch.origin].filter(Boolean).join('_'),batch.startedAt,'pdf');return known===name;});edit.disabled=matchedIndex<0;edit.title=matchedIndex<0?'Data batch aplikasi tidak ditemukan untuk PDF ini.':'Edit data batch dan perbarui PDF dengan nama yang sama.';edit.addEventListener('click',()=>{if(matchedIndex>=0)openBatchEdit(matchedIndex);});actions.appendChild(edit);}const action=document.createElement('button');action.type='button';action.textContent='BUKA';action.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.openArchiveFile==='function')NitiKopiAndroid.openArchiveFile(name);else archiveStatus('Buka file lokal tersedia di aplikasi Android.',true);});actions.appendChild(action);row.append(info,actions);el.appendChild(row);});const count=$('localRoastArchiveCount');if(count)count.textContent=String(valid.length);};
 window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRoastArchiveStatus');if(status){status.textContent=result?.message||'Import lokal selesai.';status.style.color=result?.ok?'var(--muted)':'var(--red)';}if(result?.ok&&window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();};
   window.onNativeDriveQueueStatus=function(ok,message){archiveStatus(message,!ok);};
-  function parseDriveRoastJson(result){let value=result?.content??result?.file?.content??result?.json??result?.data??result?.text??null;if(!value&&result?.contentBase64){const binary=atob(result.contentBase64);value=decodeURIComponent(Array.from(binary,char=>'%'+char.charCodeAt(0).toString(16).padStart(2,'0')).join(''));}if(value&&typeof value==='object')return value;if(typeof value==='string')return JSON.parse(value);throw new Error(result?.message||'Isi JSON roasting tidak ditemukan pada respons Bridge.');}
-  function driveFileId(file){return String(file?.fileId||file?.file_id||file?.id||'');}
-  function driveFileName(file){return String(file?.filename||file?.name||'');}
-  function restoredBatchFromJson(payload,file){const bean=payload.master_greenbean||{},roast=payload.roast_batch||{},code=String(bean.kode_bean||''),batchNo=String(roast.batch||'').replace(/^0+(?=\d)/,''),origin=String(bean.origin||'Origin belum tercatat'),green=Number(roast.greenbean_weight_g)||0,yieldWeight=Number(roast.roasted_weight_g)||0,moisture=Number(roast.moisture_percent)||0,density=Number(roast.density_g_l)||0,lossG=Number(roast.weight_loss_g)||Math.max(0,green-yieldWeight),lossPct=Number(roast.weight_loss_percent)|| (green>0?lossG/green*100:0),dateText=String(roast.tanggal||''),fileId=driveFileId(file),base={id:'drive-'+(fileId||driveFileName(file)),origin,batchNumber:batchNo,greenBeanWeightG:green,greenBean:{code,type:bean.jenis||'',origin,variety:bean.varietas||'',process:bean.process||'',grade:bean.grade||'',moisturePercent:moisture,densityGL:density},startedAt:dateText,roastDateWib:dateText,startedAtWib:'',startedAtDateTimeWib:dateText,endedAt:'',durationSeconds:Number(roast.duration_seconds)||0,events:[],aromaNotes:[],points:[],tp:null,saved:true,yieldIsProvisional:!(yieldWeight>0),restoredFromDrive:true,driveRestoreKey:[code,batchNo,dateText].join('|'),driveSync:{json:{status:'success',filename:driveFileName(file),fileId,message:'Disinkronkan dari Google Drive.'},pdf:{status:'not_uploaded'}}};if(green>0&&yieldWeight>0)base.roastResult={yieldWeightG:yieldWeight,weightLossG:lossG,weightLossPercent:lossPct,estimatedRoastProfile:String(roast.roast_profile||'MEDIUM').toUpperCase()};return base;}
-  async function syncRoastArchiveNow(){
+  function renderDriveUploadStatusLists(){
+    const render=(kind)=>{
+      const target=$(kind==='pdf'?'roastArchivePdfFiles':'roastArchiveJsonFiles');
+      const count=$(kind==='pdf'?'archivePdfCount':'archiveJsonCount');
+      const rows=batches.slice().reverse().filter(batch=>batch.driveSync?.[kind]?.filename||batch.driveSync?.[kind]?.status);
+      if(count)count.textContent=String(rows.length);
+      if(!target)return;
+      target.innerHTML=rows.map(batch=>{
+        const file=batch.driveSync[kind],name=escapeBatchHtml(file.filename||'Nama file belum tersedia');
+        const label=driveStatusLabel(file);
+        return '<div class="batch"><div><strong>'+name+'</strong><br><span>Batch '+escapeBatchHtml(String(batch.batchNumber||'—'))+' · '+label+'</span></div></div>';
+      }).join('')||'<div class="empty">Belum ada riwayat upload '+kind.toUpperCase()+'.</div>';
+    };
+    render('pdf');render('json');
+  }
+  // Compatibility name used by the Screen 1 presentation initializer.
+  // This renders local upload-status metadata only; it never lists or reads Drive.
+  function renderDriveArchiveLists(){renderDriveUploadStatusLists();}
+  // Google Drive action is upload-only: send finalized PDF + JSON pairs; never list, read, or download Drive files.
+  async function uploadAllFinalBatchesToDrive(){
     const config=archiveConfig();
     if(!config.url||!config.apiKey){archiveStatus('Isi URL Apps Script dan API key terlebih dahulu.',true);return;}
-    const button=$('syncRoastArchive');if(button)button.disabled=true;
-    archiveStatus('Membaca daftar PDF dan JSON Google Drive secara terpisah…');
+    const candidates=batches.map((batch,index)=>({batch,index})).filter(({batch})=>
+      !batch.yieldIsProvisional&&Number(batch.roastResult?.yieldWeightG)>0&&
+      !(batch.driveSync?.pdf?.status==='success'&&batch.driveSync?.json?.status==='success')
+    );
+    if(!candidates.length){
+      archiveStatus(batches.length?'Tidak ada batch final yang perlu diunggah. Batch yang sudah berhasil diunggah dilewati.':'Belum ada riwayat roasting untuk diunggah.',false);
+      return;
+    }
+    const count=candidates.length;
+    if(!window.confirm('Unggah PDF + JSON untuk '+count+' batch final ke Google Drive? Batch yang sudah berhasil diunggah akan dilewati.'))return;
+    const button=$('uploadGdriveButton');if(button)button.disabled=true;
+    archiveStatus('Menyiapkan upload PDF + JSON untuk '+count+' batch final…');
     try{
-      const health=await requestMasterApi(config.url);
-      const bridgeParts=String(health.version||'0').split('.').map(Number);
-      if((bridgeParts[0]||0)<1||((bridgeParts[0]||0)===1&&(bridgeParts[1]||0)<10))
-        throw new Error('Apps Script Bridge masih versi '+(health.version||'lama')+'. Deploy Bridge minimal v1.10.');
-      const results=await Promise.allSettled([
-        requestMasterPostApi({action:'list_roast_pdfs',limit:200}),
-        requestMasterPostApi({action:'list_roast_logs',limit:200})
-      ]);
-      const normalize=(result,label)=>{
-        if(result.status!=='ok')throw new Error(result.message||'Daftar '+label+' tidak dapat dibaca.');
-        const seen=new Set(),out=[];
-        for(const file of (Array.isArray(result.files)?result.files:[]).filter(x=>driveFileName(x))){
-          const id=driveFileId(file),key=id||('name:'+driveFileName(file));
-          if(seen.has(key))continue;seen.add(key);
-          out.push({fileId:id,filename:driveFileName(file),fileUrl:String(file.fileUrl||file.file_url||file.webViewLink||file.url||''),mimeType:String(file.mimeType||file.mime_type||(label==='PDF'?'application/pdf':'application/json')),bytes:Number(file.bytes||file.size||0),modifiedAt:String(file.modifiedAt||file.modifiedTime||file.modified_time||'')});
-        }
-        return out;
-      };
-      const pdfResult=results[0],jsonResult=results[1];
-      if(pdfResult.status==='fulfilled'){drivePdfArchiveFiles=normalize(pdfResult.value,'PDF');localStorage.setItem('nitikopiDrivePdfFiles',JSON.stringify(drivePdfArchiveFiles));}
-      if(jsonResult.status==='fulfilled'){driveJsonArchiveFiles=normalize(jsonResult.value,'JSON');localStorage.setItem('nitikopiDriveJsonFiles',JSON.stringify(driveJsonArchiveFiles));}
-      renderDriveArchiveLists();renderBatches();
-      const errors=[];
-      if(pdfResult.status==='rejected')errors.push('PDF: '+pdfResult.reason.message);
-      if(jsonResult.status==='rejected')errors.push('JSON: '+jsonResult.reason.message);
-      archiveStatus('Sinkronisasi selesai · PDF: '+drivePdfArchiveFiles.length+' file · JSON: '+driveJsonArchiveFiles.length+' file.'+(errors.length?' Gagal membaca '+errors.join(' | '):''));
-      const pc=$('archivePdfCount'),jc=$('archiveJsonCount');if(pc)pc.textContent=String(drivePdfArchiveFiles.length);if(jc)jc.textContent=String(driveJsonArchiveFiles.length);
-    }catch(error){archiveStatus('Sinkronisasi arsip gagal: '+error.message,true);}
-    finally{if(button)button.disabled=false;}
+      for(const item of candidates)await uploadBatchPair(item.index);
+      renderDriveUploadStatusLists();
+      archiveStatus('Upload PDF + JSON dimulai untuk '+count+' batch. Status setiap file akan diperbarui setelah Google Drive memberi konfirmasi.');
+    }finally{if(button)button.disabled=false;}
   }
-  function renderDriveArchiveLists(){
-    const render=(files,kind)=>files.map((file,i)=>{
-      const name=escapeBatchHtml(file.filename),size=file.bytes>0?Math.round(file.bytes/1024)+' KB':'ukuran tidak diketahui',date=escapeBatchHtml(file.modifiedAt||'Google Drive');
-      return '<div class="batch"><div><strong>'+name+'</strong><br><span>'+kind+' GOOGLE DRIVE · '+date+' · '+size+'</span></div><div><button class="archive-file-download" data-kind="'+kind.toLowerCase()+'" data-index="'+i+'" '+(file.fileId?'':'disabled')+'>UNDUH '+kind+'</button></div></div>';
-    }).join('')||'<div class="empty">Belum ada '+kind+' di Google Drive. Tekan SYNC GOOGLE.</div>';
-    const pdf=$('roastArchivePdfFiles'),json=$('roastArchiveJsonFiles');
-    if(pdf)pdf.innerHTML=render(drivePdfArchiveFiles,'PDF');
-    if(json)json.innerHTML=render(driveJsonArchiveFiles,'JSON');
-    const pdfCount=$('archivePdfCount'),jsonCount=$('archiveJsonCount');
-    if(pdfCount)pdfCount.textContent=String(drivePdfArchiveFiles.length);
-    if(jsonCount)jsonCount.textContent=String(driveJsonArchiveFiles.length);
-    document.querySelectorAll('.archive-file-download').forEach(btn=>btn.onclick=async()=>{
-      const isPdf=btn.dataset.kind==='pdf',file=(isPdf?drivePdfArchiveFiles:driveJsonArchiveFiles)[Number(btn.dataset.index)];
-      if(!file||!file.fileId){archiveStatus('ID file Google Drive tidak tersedia.',true);return;}
-      btn.disabled=true;archiveStatus('Mengambil '+(isPdf?'PDF':'JSON')+': '+file.filename+' …');
-      try{
-        const response=await requestMasterPostApi({action:isPdf?'get_roast_pdf':'get_roast_log',fileId:file.fileId});
-        if(response.status!=='ok'||!response.contentBase64)throw new Error(response.message||'Konten file tidak tersedia dari Bridge.');
-        const returnedName=String(response.filename||'');
-        if(returnedName&&returnedName!==file.filename)throw new Error('Nama file dari Bridge berbeda dengan nama asli Drive. File tidak disimpan.');
-        if(isPdf){
-          if(!window.NitiKopiAndroid||typeof NitiKopiAndroid.savePdf!=='function')throw new Error('Penyimpanan PDF memerlukan aplikasi Android NitiArtisan.');
-          NitiKopiAndroid.savePdf(response.contentBase64,file.filename);
-        }else{
-          if(!window.NitiKopiAndroid||typeof NitiKopiAndroid.saveJson!=='function')throw new Error('Penyimpanan JSON memerlukan aplikasi Android NitiArtisan.');
-          NitiKopiAndroid.saveJson(response.contentBase64,file.filename);
-        }
-        archiveStatus(file.filename+' dikirim ke penyimpanan lokal dengan nama asli.');
-      }catch(error){archiveStatus('Gagal mengambil '+file.filename+': '+error.message,true);}
-      finally{btn.disabled=false;}
-    });
-  }
-  window.onNativeAppUpdateStatus=function(state,message,version){const el=$('appUpdateStatus');if(el){el.textContent=(version?'v'+version+' · ':'')+message;el.dataset.state=state||'';el.style.color=state==='error'?'var(--red)':'var(--muted)';}const button=$('checkAppUpdate');if(button){button.disabled=['checking','downloading'].includes(state);button.textContent=state==='checking'?'MEMERIKSA…':state==='downloading'?'MENGUNDUH…':'PERIKSA UPDATE';}};
+  window.onNativeAppUpdateStatus=function(state,message,version){const el=$('appUpdateStatus');if(el){el.textContent=(version?'v'+version+' · ':'')+message;el.style.color=state==='error'?'var(--red)':'var(--muted)';}};
   function initAppUpdater(){const button=$('checkAppUpdate');if(!button)return;button.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.checkForUpdate==='function'){const status=$('appUpdateStatus');if(status)status.textContent='Menghubungi GitHub untuk memeriksa versi terbaru…';const config=archiveConfig();NitiKopiAndroid.checkForUpdate(config.url||'',config.apiKey||'');}else{const status=$('appUpdateStatus');if(status)status.textContent='Pemeriksaan update tersedia pada APK Android NitiArtisan.';}});}
-  function initRoastArchive(){const cloud=$('syncRoastArchive');if(cloud)cloud.addEventListener('click',syncRoastArchiveNow);const pdfInput=$('importRoastPdfInput'),jsonInput=$('importRoastJsonInput'),pdfButton=$('importRoastPdfButton'),jsonButton=$('importRoastJsonButton');if(pdfButton&&pdfInput)pdfButton.addEventListener('click',()=>pdfInput.click());if(jsonButton&&jsonInput)jsonButton.addEventListener('click',()=>jsonInput.click());if(pdfInput)pdfInput.addEventListener('change',()=>{const file=pdfInput.files?.[0];if(!file)return;const name=file.name;const batch={id:'pdf-import-'+Date.now(),origin:'',batchNumber:'',greenBeanWeightG:0,greenBean:{origin:'',moisturePercent:0,densityGL:0},startedAt:new Date().toISOString(),roastDateWib:formatDateWib(new Date().toISOString()),durationSeconds:0,events:[],points:[],aromaNotes:[],saved:true,importedFromPdf:true,sourcePdfFilename:name,sourcePdfBytes:file.size,yieldIsProvisional:true,roastResult:{},driveSync:{pdf:{filename:name,status:'local-source',message:'PDF sumber dipilih; isi data secara manual atau muat JSON pasangan.'},json:{status:'not_uploaded'}}};batches.unshift(batch);persistBatches();renderBatches();openBatchEdit(0);archiveStatus('PDF sumber terpilih: '+name+'. Isi data manual atau pilih JSON pasangan. Isi PDF belum diekstrak otomatis.');pdfInput.value='';});if(jsonInput)jsonInput.addEventListener('change',async()=>{const file=jsonInput.files?.[0];if(!file)return;try{const payload=JSON.parse(await file.text()),fileMeta={filename:file.name,fileId:'local-'+file.name},batch=restoredBatchFromJson(payload,fileMeta);if(!batch.greenBeanWeightG)throw new Error('Greenbean Weight tidak ditemukan di JSON.');batch.restoredFromDrive=false;batch.importedFromJson=true;batch.importedFromPdf=false;batch.sourceJsonFilename=file.name;const target=batches.find(item=>item.importedFromPdf&&item.sourcePdfFilename&&!item.importedFromJson);if(target){const sourcePdf=target.sourcePdfFilename;Object.assign(target,batch,{id:target.id,sourcePdfFilename:sourcePdf,importedFromPdf:true,importedFromJson:true,driveSync:{...(batch.driveSync||{}),pdf:{filename:sourcePdf,status:'local-source',message:'PDF sumber dipasangkan dengan JSON.'},json:{filename:file.name,status:'local-source',message:'JSON pasangan dimuat.'}}});const extras=payload.roast_batch||{};target.events=Array.isArray(extras.events)?extras.events:(Array.isArray(payload.events)?payload.events:[]);target.points=Array.isArray(extras.points)?extras.points:(Array.isArray(payload.points)?payload.points:[]);target.aromaNotes=Array.isArray(extras.aroma_notes)?extras.aroma_notes:(Array.isArray(payload.aromaNotes)?payload.aromaNotes:[]);target.tp=extras.tp||payload.tp||null;const idx=batches.indexOf(target);openBatchEdit(idx);}else{const extras=payload.roast_batch||{};batch.events=Array.isArray(extras.events)?extras.events:(Array.isArray(payload.events)?payload.events:[]);batch.points=Array.isArray(extras.points)?extras.points:(Array.isArray(payload.points)?payload.points:[]);batch.aromaNotes=Array.isArray(extras.aroma_notes)?extras.aroma_notes:(Array.isArray(payload.aromaNotes)?payload.aromaNotes:[]);batch.tp=extras.tp||payload.tp||null;batches.unshift(batch);openBatchEdit(0);}persistBatches();renderBatches();archiveStatus('JSON dimuat: '+file.name+'. Periksa data lalu simpan sebagai PDF revisi.');}catch(error){archiveStatus('Gagal membaca JSON: '+error.message,true);}finally{jsonInput.value='';}});$('editProfileSelect').addEventListener('change',()=>{window.__editProfileManual=true;$('editProfile').textContent=$('editProfileSelect').value;});for(const id of ['editOrigin','editGreenWeightDisplay','editMoistureDisplay','editDensityDisplay','editYieldWeight'])$(id).addEventListener('input',()=>{window.__editProfileManual=false;const idx=window.__editBatchIndex;if(idx!==undefined&&batches[idx])renderBatchEditResult(batches[idx]);});$('saveEditButton').addEventListener('click',saveMetadataEdit);$('cancelEditButton').addEventListener('click',cancelMetadataEdit);$('closeEditButton').addEventListener('click',cancelMetadataEdit);}
+  function initRoastArchive(){const upload=$('uploadGdriveButton');if(upload)upload.addEventListener('click',uploadAllFinalBatchesToDrive);}
   async function fetchMasterBeans(){if(!$('masterApiKey').value.trim()){masterStatus('Isi API key Apps Script terlebih dahulu.',true);return;}if(!saveMasterConfig())return;const url=$('masterApiUrl').value.trim(),key=$('masterApiKey').value.trim();masterStatus('Mengambil Master Greenbean melalui GET…');$('refreshMasterBeans').disabled=true;try{const endpoint=new URL(url);endpoint.searchParams.set('action','greenbean');endpoint.searchParams.set('apiKey',key);const payload=await requestMasterApi(endpoint.toString());if(payload.status!=='ok'||!Array.isArray(payload.greenbeans))throw new Error(payload.message||'Respons API tidak sesuai schema.');const valid=payload.greenbeans.filter(validMasterBean);masterBeans=valid;localStorage.setItem(MASTER_CACHE_KEY,JSON.stringify(valid));renderMasterBeans($('masterBeanSelect').value);masterStatus('Online · '+valid.length+' bean valid dari '+payload.greenbeans.length+' record · '+(payload.schema||'schema tidak disebutkan'));}catch(error){if(!masterBeans.length){masterBeans=readMasterCache();renderMasterBeans();}masterStatus(masterBeans.length?'Offline · menggunakan cache lokal ('+masterBeans.length+' bean). '+error.message:'Gagal mengambil Master Greenbean: '+error.message,true);}finally{$('refreshMasterBeans').disabled=false;}}
   function initMasterGreenbean(){loadMasterConfig();masterBeans=readMasterCache();renderMasterBeans();$('saveMasterConfig').addEventListener('click',saveMasterConfig);$('refreshMasterBeans').addEventListener('click',fetchMasterBeans);if(masterBeans.length)masterStatus('Cache lokal tersedia · '+masterBeans.length+' bean. Menunggu sinkronisasi online.');const configKey=$('masterApiKey').value.trim();if(configKey)fetchMasterBeans();}
 
   function addReading(data){const d=data.data||data;for(const key of ['BT','ET']){const value=Number(d[key]);readings[key]=d[key]!==undefined&&d[key]!==null&&d[key]!==''&&Number.isFinite(value)?value:null;}for(const key of ['DBT','DET']){const value=Number(d[key]);if(d[key]!==undefined&&Number.isFinite(value))readings[key]=value;}
     showTemp('bt',readings.BT,'°C','ERR');showTemp('et',readings.ET,'°C','ERR');showTemp('dBt',readings.DBT,'°C/min');showTemp('dEt',readings.DET,'°C/min');
-    if((!activeBatch||running)&&(Number.isFinite(readings.BT)||Number.isFinite(readings.ET))){const sample=tpSampleFromReading();points.push({t:sample.t,BT:readings.BT,ET:readings.ET,DBT:readings.DBT,DET:readings.DET});if(points.length>1800)points.shift();if(Number.isFinite(readings.DBT)||Number.isFinite(readings.DET)){rorHistory.push({BT:readings.DBT,ET:readings.DET});if(rorHistory.length>20)rorHistory.shift();}if(activeBatch){activeBatch.points=points.slice();if(!demoMode)evaluateTurningPoint(sample);}updatePrediction();draw();}}
+    if((!activeBatch||running)&&(Number.isFinite(readings.BT)||Number.isFinite(readings.ET))){const sample=tpSampleFromReading();points.push({t:sample.t,BT:readings.BT,ET:readings.ET,DBT:readings.DBT,DET:readings.DET});if(points.length>1800)points.shift();if(Number.isFinite(readings.DBT)||Number.isFinite(readings.DET)){rorHistory.push({BT:readings.DBT,ET:readings.DET});if(rorHistory.length>20)rorHistory.shift();}if(activeBatch){activeBatch.points=points.slice();evaluateTurningPoint(sample);}updatePrediction();draw();}}
    function resetView(){if(demoSimulationTimer){clearInterval(demoSimulationTimer);demoSimulationTimer=null;}startDemoSimulation=null;demoMode=false;clearPrediction();points=[];markers=[];tpDetector=resetTpDetector();curveStartedAt=Date.now();phaseIndex=0;startedAt=null;running=false;activeBatch=null;manualControlSelections={GAS:null,AIRFLOW:null};for(const [id,value] of [['gasPressureRange','4'],['gasPressureInput','4'],['airflowRange','0'],['airflowInput','0']])$(id).value=value;$('aromaInput').value='';renderAromaNotes();updateAromaControls();setRoastFieldsLocked(false);setRoastInputCollapsed(false);updateRoastInputSummary('');for(const id of ['batchNumber','beanWeight','moisture','density','yieldWeight']){$(id).value='';$(id).setCustomValidity('');}applySelectedMasterBean();$('resultsPanel').hidden=true;$('resultBean').textContent='-- g';$('resultYield').textContent='-- g';$('resultLossG').textContent='-- g';$('resultLossPct').textContent='-- %';$('profile').textContent='Enter yield after DROP';$('saveHint').textContent='Enter a valid yield to enable SAVE.';$('saveButton').disabled=true;$('saveButton').textContent='SAVE';$('currentPhase').textContent='Ready';$('phaseButton').textContent='CHARGE';$('phaseButton').disabled=false;$('resetButton').disabled=true;setState('DISCONNECTED');renderEvents();paintTimer();draw();updateExportControls();updateManualControlAvailability();}
   function startBatch(){const bean=selectedMasterBean,origin=$('origin').value.trim(),batchNumber=$('batchNumber').value.trim(),weight=Number($('beanWeight').value),moisture=decimalValue('moisture'),density=Number($('density').value);let field=null,message='';if(!bean){field=$('masterBeanSelect');message='Pilih greenbean dari Master Greenbean.';}else if(!batchNumber){field=$('batchNumber');message='Isi nomor batch secara manual.';}else if(!origin){field=$('masterBeanSelect');message='Pilih greenbean dari Master Greenbean.';}else if($('beanWeight').value===''||!Number.isFinite(weight)||weight<=0){field=$('beanWeight');message='Enter a green bean weight greater than zero.';}else if($('moisture').value.trim()===''||!Number.isFinite(moisture)||moisture<0||moisture>100){field=$('moisture');message='Enter moisture from 0 to 100, using a comma or period for decimals.';}else if($('density').value===''||!Number.isFinite(density)||density<=0){field=$('density');message='Enter a density greater than zero.';}if(field){field.setCustomValidity(message);field.reportValidity();field.focus();return;}
      for(const id of ['masterBeanSelect','batchNumber','origin','beanWeight','moisture','density'])$(id).setCustomValidity('');clearPrediction();startedAt=Date.now();curveStartedAt=startedAt;points=[];tpDetector=resetTpDetector();manualControlSelections={GAS:manualControlValue('GAS'),AIRFLOW:manualControlValue('AIRFLOW')};const startedIso=new Date(startedAt).toISOString();activeBatch={id:startedAt,origin,batchNumber,greenBeanWeightG:weight,greenBean:{code:bean.code,type:bean.type||bean.jenis,origin:bean.origin,variety:bean.variety,process:bean.process,grade:bean.grade,moisturePercent:moisture,densityGL:density},startedAt:startedIso,roastDateWib:formatDateWib(startedIso),startedAtWib:formatTimeWib(startedIso),startedAtDateTimeWib:formatDateTimeWib(startedIso),events:[],aromaNotes:[],points:[],tp:null,saved:false};running=true;phaseIndex=0;renderAromaNotes();updateAromaControls();updateRoastInputSummary(origin);setRoastInputCollapsed(true);setRoastFieldsLocked(true);$('resetButton').disabled=true;updateExportControls();updateManualControlAvailability();recordPhase();}
@@ -741,55 +596,37 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
      if(name==='DROP'){running=false;syncPhaseButton();activeBatch.durationSeconds=Math.round(t);activeBatch.endedAt=timestamp;activeBatch.endedAtWib=formatTimeWib(timestamp);activeBatch.endedAtDateTimeWib=formatDateTimeWib(timestamp);$('resetButton').disabled=false;updateAromaControls();updateAromaControls();$('resultsPanel').hidden=false;$('resultBean').textContent=`${activeBatch.greenBeanWeightG.toFixed(1)} g`;$('yieldWeight').value='';$('yieldWeight').focus();recalculateYield();paintTimer();updateExportControls();updateManualControlAvailability();return;}updateExportControls();}
   function recalculateYield(){if(!activeBatch||running)return;const raw=$('yieldWeight').value,yieldWeight=Number(raw),beanWeight=activeBatch.greenBeanWeightG,valid=raw!==''&&Number.isFinite(yieldWeight)&&yieldWeight>0&&yieldWeight<=beanWeight;$('yieldWeight').setCustomValidity(raw!==''&&!valid?'Yield must be greater than zero and no more than the green bean weight.':'');if(!valid){$('resultYield').textContent=raw===''?'-- g':(Number.isFinite(yieldWeight)?`${yieldWeight.toFixed(1)} g`:'Invalid');$('resultLossG').textContent='-- g';$('resultLossPct').textContent='-- %';$('profile').textContent='Enter a valid yield';$('saveButton').disabled=true;$('saveHint').textContent=raw===''?'Masukkan perkiraan yield, lalu SAVE agar batch tersimpan dan roasting berikutnya bisa dimulai.':'Yield harus lebih dari 0 dan tidak boleh melebihi berat green bean.';return;}
     const lossG=beanWeight-yieldWeight,lossPercent=lossG/beanWeight*100,profile=lossPercent<PROFILE_THRESHOLDS.lightMaxLossPercent?'LIGHT':(lossPercent<=PROFILE_THRESHOLDS.mediumMaxLossPercent?'MEDIUM':'DARK');$('resultBean').textContent=`${beanWeight.toFixed(1)} g`;$('resultYield').textContent=`${yieldWeight.toFixed(1)} g`;$('resultLossG').textContent=`${lossG.toFixed(1)} g`;$('resultLossPct').textContent=`${lossPercent.toFixed(1)} %`;$('profile').textContent=profile;$('saveButton').disabled=Boolean(activeBatch.saved);$('saveHint').textContent=activeBatch.saved?'Batch saved.':'Perkiraan yield sementara. SAVE untuk menutup batch; koreksi dengan EDIT setelah penimbangan aktual.';activeBatch.roastResult={yieldWeightG:yieldWeight,weightLossG:Number(lossG.toFixed(2)),weightLossPercent:Number(lossPercent.toFixed(2)),estimatedRoastProfile:profile};}
-  function finishBatch(){activeBatch.yieldIsProvisional=true;activeBatch.saved=true;activeBatch.roastCompleted=true;activeBatch.savedAt=new Date().toISOString();if(!activeBatch.batchNumber){activeBatch.batchNumber=nextBatchNumber(activeBatch.origin);}batches.unshift(activeBatch);persistBatches();renderBatches();$('saveButton').disabled=true;$('saveButton').textContent='SAVED';$('saveHint').textContent='Batch tersimpan di HP. Yield masih sementara; EDIT setelah penimbangan aktual.';$('resetButton').disabled=false;updateExportControls();}
+  function finishBatch(){activeBatch.yieldIsProvisional=true;activeBatch.saved=true;activeBatch.savedAt=new Date().toISOString();if(!activeBatch.batchNumber){activeBatch.batchNumber=nextBatchNumber(activeBatch.origin);}batches.unshift(activeBatch);persistBatches();renderBatches();$('saveButton').disabled=true;$('saveButton').textContent='SAVED';$('saveHint').textContent='Batch tersimpan di HP. Yield masih sementara; EDIT setelah penimbangan aktual.';$('resetButton').disabled=false;updateExportControls();}
   function renderEvents(){$('events').innerHTML=markers.length?markers.map(m=>`<div class="event"><span class="time">${clock(m.elapsedSeconds??m.t)}</span><strong>${m.name}</strong><span class="temps">${Number.isFinite(m.BT)?'B '+m.BT.toFixed(1):'B --'} · ${Number.isFinite(m.ET)?'E '+m.ET.toFixed(1):'E --'}</span></div>`).join(''):'<div class="empty">Press CHARGE to begin a batch.</div>';}
   function updateAromaControls(){const enabled=Boolean(activeBatch&&running);$('aromaInput').disabled=!enabled;$('saveAromaButton').disabled=!enabled||!$('aromaInput').value.trim();}
   function renderAromaNotes(){const list=$('aromaNotes');if(!list)return;const notes=activeBatch?.aromaNotes||[],controlEvents=activeBatch?.manualControlEvents||[];list.replaceChildren();const entries=[...notes.map(note=>({...note,entryType:'aroma'})),...controlEvents.map(event=>({...event,entryType:'control'}))].sort((a,b)=>(a.seconds||0)-(b.seconds||0));if(!entries.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Aroma dan perubahan GAS/AIRFLOW akan tercatat di sini.';list.appendChild(empty);}for(const entry of entries){const row=document.createElement('div');row.className='aroma-entry';const time=document.createElement('span');time.className='time';time.textContent=entry.elapsed;const title=document.createElement('strong');title.textContent=entry.entryType==='aroma'?entry.text:(entry.parameter==='GAS'?'GAS '+Number(entry.value).toFixed(1)+' PSI':'AIRFLOW '+Number(entry.value).toFixed(0)+' %');const temps=document.createElement('span');temps.className='temps';temps.textContent=`BT ${Number.isFinite(entry.BT)?entry.BT.toFixed(1):'--'} °C • ET ${Number.isFinite(entry.ET)?entry.ET.toFixed(1):'--'} °C`;const controls=document.createElement('span');controls.className='temps';controls.textContent=entry.entryType==='aroma'?`GAS ${Number.isFinite(entry.GAS)?Number(entry.GAS).toFixed(1)+' PSI':'—'} • AIRFLOW ${Number.isFinite(entry.AIRFLOW)?Number(entry.AIRFLOW).toFixed(0)+' %':'—'}`:`GAS ${Number.isFinite(entry.GAS)?Number(entry.GAS).toFixed(1)+' PSI':'—'} • AIRFLOW ${Number.isFinite(entry.AIRFLOW)?Number(entry.AIRFLOW).toFixed(0)+' %':'—'} • RoR BT ${Number.isFinite(entry.DBT)?entry.DBT.toFixed(1):'—'} °C/min • RoR ET ${Number.isFinite(entry.DET)?entry.DET.toFixed(1):'—'} °C/min`;row.append(time,title,temps,controls);list.appendChild(row);}const summary=document.createElement('div');summary.className='saved-manual-summary';for(const [label,value,unit,digits] of [['GAS',manualControlSelections.GAS,' PSI',1],['AIRFLOW',manualControlSelections.AIRFLOW,' %',0]]){const row=document.createElement('div');row.className='saved-manual-row';const name=document.createElement('span');name.textContent='SAVED '+label;const amount=document.createElement('strong');amount.textContent=Number.isFinite(value)?Number(value).toFixed(digits)+unit:'—';row.append(name,amount);summary.appendChild(row);}list.appendChild(summary);}
   function escapeBatchHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
   function driveStatusLabel(file){const state=file?.status||'not_uploaded';return state==='success'?'BERHASIL':state==='uploading'?'MENGUNGGAH':state==='pending'?'TERTUNDA':state==='failed'?'GAGAL':'BELUM DIUNGGAH';}
-  function isCompletedRoastBatchEditable(batch){return Boolean(batch&&batch.saved===true&&(batch.roastCompleted===true||batch.savedAt||batch.importedFromPdf||batch.importedFromJson||batch.restoredFromDrive));}
   function renderBatches(){
     const el=$('batches');
     const batchHtml=batches.slice(0,15).map((b,i)=>{
       const sync=b.driveSync||{},pdf=sync.pdf||{},json=sync.json||{},hasSync=Boolean(pdf.status||json.status),pdfUrl=String(pdf.fileUrl||''),pdfLink=pdfUrl?'<a class="batch-drive-link" href="'+escapeBatchHtml(pdfUrl)+'" target="_blank" rel="noopener">BUKA PDF DRIVE</a>':'',localPdf=pdf.filename?'<button class="batch-open-pdf" data-index="'+i+'">BUKA PDF LOKAL</button>':'';
-      return `<div class="batch"><div><strong>${escapeBatchHtml(b.origin||'Origin not recorded')} #${String(b.batchNumber||'').padStart(3,'0')}</strong><br><span>${escapeBatchHtml(b.roastDateWib||formatDateWib(b.startedAt))} · ${clock(b.durationSeconds||0)} · ${b.events?.length||0} markers</span><br><span>${b.yieldIsProvisional?'Yield sementara':'Yield'}: ${Number(b.roastResult?.yieldWeightG)>0?Number(b.roastResult.yieldWeightG).toFixed(1)+' g':'Belum diisi'}</span>${hasSync?'<br><span class="batch-drive-status">Google Drive · PDF: '+driveStatusLabel(pdf)+' · JSON: '+driveStatusLabel(json)+'</span><br><span class="batch-drive-meta">'+escapeBatchHtml(sync.updatedAtWib||'')+' '+escapeBatchHtml(pdf.message||json.message||'')+'</span>':''}</div><div><button class="batch-pdf-export" data-index="${i}" ${canExport()?'':'disabled'}>PDF</button><button class="batch-json-export" data-index="${i}">JSON</button><button class="batch-edit" data-index="${i}" ${isCompletedRoastBatchEditable(b)?'':'disabled'} title="${isCompletedRoastBatchEditable(b)?'Edit data batch dan buat PDF revisi.':'Batch belum dapat diedit.'}">EDIT</button>${localPdf}${pdfLink}<button class="batch-upload-pair" data-index="${i}" ${b.yieldIsProvisional||!(Number(b.roastResult?.yieldWeightG)>0)?'disabled':''}>UNGGAH PDF + JSON</button></div></div>`;
+      return `<div class="batch"><div><strong>${escapeBatchHtml(b.origin||'Origin not recorded')} #${String(b.batchNumber||'').padStart(3,'0')}</strong><br><span>${escapeBatchHtml(b.roastDateWib||formatDateWib(b.startedAt))} · ${clock(b.durationSeconds||0)} · ${b.events?.length||0} markers</span><br><span>${b.yieldIsProvisional?'Yield sementara':'Yield'}: ${Number(b.roastResult?.yieldWeightG)>0?Number(b.roastResult.yieldWeightG).toFixed(1)+' g':'Belum diisi'}</span>${hasSync?'<br><span class="batch-drive-status">Google Drive · PDF: '+driveStatusLabel(pdf)+' · JSON: '+driveStatusLabel(json)+'</span><br><span class="batch-drive-meta">'+escapeBatchHtml(sync.updatedAtWib||'')+' '+escapeBatchHtml(pdf.message||json.message||'')+'</span>':''}</div><div><button class="batch-pdf-export" data-index="${i}" ${canExport()?'':'disabled'}>PDF</button><button class="batch-json-export" data-index="${i}">JSON</button><button class="batch-edit" data-index="${i}">EDIT PDF</button>${localPdf}${pdfLink}<button class="batch-upload-pair" data-index="${i}" ${b.yieldIsProvisional||!(Number(b.roastResult?.yieldWeightG)>0)?'disabled':''}>UNGGAH PDF + JSON</button></div></div>`;
     }).join('');
     el.innerHTML=batchHtml||'<div class="empty">Belum ada riwayat roasting lokal.</div>';
     el.querySelectorAll('.batch-pdf-export').forEach(btn=>btn.onclick=()=>{if(!canExport())return;const batch=batches[Number(btn.dataset.index)];if(batch&&window.confirm('Unduh PDF untuk batch '+(batch.batchNumber||'')+'?'))exportBatchPdf(batch);});
     el.querySelectorAll('.batch-json-export').forEach(btn=>btn.onclick=()=>{const batch=batches[Number(btn.dataset.index)];if(batch&&window.confirm('Unduh JSON NitiPOS untuk batch '+(batch.batchNumber||'')+'?'))exportBatchJson(batch);});
-    el.querySelectorAll('.batch-edit').forEach(btn=>btn.onclick=()=>{const index=Number(btn.dataset.index);if(isCompletedRoastBatchEditable(batches[index]))openBatchEdit(index);});
+    el.querySelectorAll('.batch-edit').forEach(btn=>btn.onclick=()=>{openBatchEdit(Number(btn.dataset.index));});
     el.querySelectorAll('.batch-open-pdf').forEach(btn=>btn.onclick=()=>{const batch=batches[Number(btn.dataset.index)],name=batch?.driveSync?.pdf?.filename;if(name&&window.NitiKopiAndroid&&typeof NitiKopiAndroid.openArchiveFile==='function')NitiKopiAndroid.openArchiveFile(name);else archiveStatus('PDF lokal tidak ditemukan atau fitur buka arsip tidak tersedia.',true);});
     el.querySelectorAll('.batch-upload-pair').forEach(btn=>btn.onclick=()=>uploadBatchPair(Number(btn.dataset.index)));
 
-    updateExportControls();renderReferenceSelector();
+    renderDriveUploadStatusLists();updateExportControls();renderReferenceSelector();
   }
   function saveAromaNote(){if(!activeBatch||!running)return;const text=$('aromaInput').value.trim();if(!text)return;const seconds=elapsed(),timestamp=new Date().toISOString();activeBatch.aromaNotes=activeBatch.aromaNotes||[];activeBatch.aromaNotes.push({text,seconds:Math.round(seconds),elapsed:clock(seconds),timestamp,timestampWib:formatDateTimeWib(timestamp),BT:readings.BT,ET:readings.ET,DBT:readings.DBT,DET:readings.DET,GAS:manualControlSelections.GAS,AIRFLOW:manualControlSelections.AIRFLOW});wsDiag('aroma note saved',{elapsed:clock(seconds),BT:readings.BT,ET:readings.ET});$('aromaInput').value='';renderAromaNotes();updateAromaControls();}
   function calculateSavedBatchYield(batch,yieldWeight,greenWeight=Number(batch.greenBeanWeightG)){const lossG=greenWeight-yieldWeight,lossPercent=lossG/greenWeight*100,profile=lossPercent<PROFILE_THRESHOLDS.lightMaxLossPercent?'LIGHT':(lossPercent<=PROFILE_THRESHOLDS.mediumMaxLossPercent?'MEDIUM':'DARK');return {yieldWeightG:Number(yieldWeight.toFixed(2)),weightLossG:Number(lossG.toFixed(2)),weightLossPercent:Number(lossPercent.toFixed(2)),estimatedRoastProfile:profile};}
-  function renderBatchEditResult(batch){const origin=$('editOrigin').value.trim(),greenRaw=$('editGreenWeightDisplay').value,moistureRaw=$('editMoistureDisplay').value,densityRaw=$('editDensityDisplay').value,yieldRaw=$('editYieldWeight').value,green=Number(greenRaw),moisture=Number(moistureRaw),density=Number(densityRaw),yieldWeight=Number(yieldRaw),valid=Boolean(origin)&&greenRaw!==''&&Number.isFinite(green)&&green>0&&moistureRaw!==''&&Number.isFinite(moisture)&&moisture>=0&&moisture<=100&&densityRaw!==''&&Number.isFinite(density)&&density>0&&yieldRaw!==''&&Number.isFinite(yieldWeight)&&yieldWeight>0&&yieldWeight<=green;$('editResultBean').textContent=Number.isFinite(green)?green.toFixed(1)+' g':'-- g';$('editResultYield').textContent=yieldRaw!==''&&Number.isFinite(yieldWeight)?yieldWeight.toFixed(1)+' g':'-- g';$('editResultLossG').textContent=valid?(green-yieldWeight).toFixed(1)+' g':'-- g';$('editResultLossPct').textContent=valid?((green-yieldWeight)/green*100).toFixed(1)+' %':'-- %';if(valid){const automatic=calculateSavedBatchYield(batch,yieldWeight,green).estimatedRoastProfile;if(!window.__editProfileManual)$('editProfileSelect').value=automatic;$('editProfile').textContent=$('editProfileSelect').value;$('saveEditButton').disabled=false;$('editHint').textContent='Yield, profil, catatan, marker, dan kurva dapat dikoreksi. Weight Loss dan susut dihitung otomatis dari Greenbean dan Yield.';}else{$('editProfile').textContent='Periksa data';$('saveEditButton').disabled=true;$('editHint').textContent='Lengkapi Origin, Greenbean Weight, Moisture (0–100), Density, dan Yield yang valid.';}}
-  function openBatchEdit(index){const batch=batches[index];if(!isCompletedRoastBatchEditable(batch))return;window.__editBatchIndex=index;window.__editProfileManual=false;const bean=batch.greenBean||{},result=batch.roastResult||{};$('editOrigin').value=batch.origin||bean.origin||'';$('editGreenWeightDisplay').value=batch.greenBeanWeightG??'';$('editMoistureDisplay').value=bean.moisturePercent??'';$('editDensityDisplay').value=bean.densityGL??'';$('editYieldWeight').value=result.yieldWeightG??'';$('editProfileSelect').value=result.estimatedRoastProfile||'MEDIUM';$('editNotes').value=(batch.aromaNotes||[]).map(item=>String(item.text||'')).filter(Boolean).join('\n');$('editCurveJson').value=JSON.stringify({events:Array.isArray(batch.events)?batch.events:[],points:Array.isArray(batch.points)?batch.points:[],tp:batch.tp||null},null,2);$('batchEditPanel').hidden=false;renderBatchEditResult(batch);$('editOrigin').focus();}
-  function saveMetadataEdit(){
-    const index=window.__editBatchIndex;if(index===undefined||!batches[index])return;
-    const batch=batches[index],origin=$('editOrigin').value.trim(),green=Number($('editGreenWeightDisplay').value),moisture=Number($('editMoistureDisplay').value),density=Number($('editDensityDisplay').value),raw=$('editYieldWeight').value,yieldWeight=Number(raw);
-    if(!origin||!Number.isFinite(green)||green<=0||!Number.isFinite(moisture)||moisture<0||moisture>100||!Number.isFinite(density)||density<=0||raw===''||!Number.isFinite(yieldWeight)||yieldWeight<=0||yieldWeight>green){renderBatchEditResult(batch);$('editHint').textContent='Periksa kembali Origin, Greenbean, Moisture, Density, dan Yield.';return;}
-    let curve;try{curve=JSON.parse($('editCurveJson').value||'{}');if(!curve||typeof curve!=='object'||Array.isArray(curve)||!Array.isArray(curve.events||[])||!Array.isArray(curve.points||[]))throw new Error('events dan points harus berupa array.');}catch(error){$('editHint').textContent='Format Marker & Data Kurva tidak valid: '+error.message;return;}
-    if(!window.confirm('Simpan perubahan dan buat PDF revisi baru? PDF sumber tidak akan ditimpa. JSON tidak diunggah otomatis.'))return;
-    batch.origin=origin;batch.greenBeanWeightG=green;batch.greenBean=batch.greenBean||{};batch.greenBean.origin=origin;batch.greenBean.moisturePercent=moisture;batch.greenBean.densityGL=density;
-    const calculated=calculateSavedBatchYield(batch,yieldWeight,green);batch.roastResult={...(batch.roastResult||{}),...calculated,estimatedRoastProfile:$('editProfileSelect').value||calculated.estimatedRoastProfile};
-    batch.events=curve.events||[];batch.points=curve.points||[];batch.tp=curve.tp||null;
-    const noteLines=$('editNotes').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);batch.aromaNotes=noteLines.map((text,i)=>({text,seconds:0,elapsed:'',timestamp:new Date().toISOString(),source:'manual-edit',index:i}));
-    batch.yieldCorrectedAt=new Date().toISOString();batch.yieldIsProvisional=false;batch.saved=true;batch.restoredFromDrive=false;batch.importedFromPdf=false;batch.importedFromJson=false;batch.roastCompleted=true;
-    const sourceName=String(batch.sourcePdfFilename||batch.driveSync?.pdf?.filename||'').trim(),stem=sourceName.replace(/\.pdf$/i,'')||uniqueFilename([batch.greenBean?.type,batch.origin].filter(Boolean).join('_'),batch.startedAt,'pdf').replace(/\.pdf$/i,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z'),pdfName=stem+'_REV-'+stamp+'.pdf';
-    const pdf=exportBatchPdf(batch,true,false,pdfName);batch.driveSync=batch.driveSync||{};batch.driveSync.pdf={...(batch.driveSync.pdf||{}),filename:pdfName,status:'pending',message:'PDF revisi baru dibuat. PDF sumber dipertahankan dengan nama asli.'};
-    persistBatches();
-    if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.savePdf==='function')NitiKopiAndroid.savePdf(pdf.encoded,pdfName);else{const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([atob(pdf.encoded)],{type:'application/pdf'}));anchor.download=pdfName;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);}
-    renderBatches();if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();
-    $('batchEditPanel').hidden=true;window.__editBatchIndex=undefined;window.__editProfileManual=false;
-  }
+  function renderBatchEditResult(batch){const origin=$('editOrigin').value.trim(),greenRaw=$('editGreenWeightDisplay').value,moistureRaw=$('editMoistureDisplay').value,densityRaw=$('editDensityDisplay').value,yieldRaw=$('editYieldWeight').value,green=Number(greenRaw),moisture=Number(moistureRaw),density=Number(densityRaw),yieldWeight=Number(yieldRaw),valid=Boolean(origin)&&greenRaw!==''&&Number.isFinite(green)&&green>0&&moistureRaw!==''&&Number.isFinite(moisture)&&moisture>=0&&moisture<=100&&densityRaw!==''&&Number.isFinite(density)&&density>0&&yieldRaw!==''&&Number.isFinite(yieldWeight)&&yieldWeight>0&&yieldWeight<=green;$('editResultBean').textContent=Number.isFinite(green)?green.toFixed(1)+' g':'-- g';$('editResultYield').textContent=yieldRaw!==''&&Number.isFinite(yieldWeight)?yieldWeight.toFixed(1)+' g':'-- g';$('editResultLossG').textContent=valid?(green-yieldWeight).toFixed(1)+' g':'-- g';$('editResultLossPct').textContent=valid?((green-yieldWeight)/green*100).toFixed(1)+' %':'-- %';if(valid){if(!window.__editProfileManual){const automatic=calculateSavedBatchYield(batch,yieldWeight,green).estimatedRoastProfile;$('editProfileSelect').value=automatic;}$('editProfile').textContent=$('editProfileSelect').value;$('saveEditButton').disabled=false;$('editHint').textContent='Weight Loss dan Susut dihitung otomatis dari Greenbean Weight dan Yield.';}else{$('editProfile').textContent='Periksa data input';$('saveEditButton').disabled=true;$('editHint').textContent='Origin wajib diisi. Greenbean Weight dan Yield harus valid; Moisture 0–100%; Density harus lebih dari 0.';}}
+  function openBatchEdit(index){const batch=batches[index];if(!batch)return;window.__editBatchIndex=index;window.__editProfileManual=false;const bean=batch.greenBean||{},result=batch.roastResult||{};$('editOrigin').value=batch.origin||bean.origin||'';$('editGreenWeightDisplay').value=batch.greenBeanWeightG??'';$('editMoistureDisplay').value=bean.moisturePercent??'';$('editDensityDisplay').value=bean.densityGL??'';$('editYieldWeight').value=result.yieldWeightG??'';$('editProfileSelect').value=result.estimatedRoastProfile||'MEDIUM';$('batchEditPanel').hidden=false;renderBatchEditResult(batch);$('editOrigin').focus();}
+  function saveMetadataEdit(){const index=window.__editBatchIndex;if(index===undefined||!batches[index])return;const batch=batches[index],origin=$('editOrigin').value.trim(),green=Number($('editGreenWeightDisplay').value),moisture=Number($('editMoistureDisplay').value),density=Number($('editDensityDisplay').value),raw=$('editYieldWeight').value,yieldWeight=Number(raw);if(!origin||!Number.isFinite(green)||green<=0||!Number.isFinite(moisture)||moisture<0||moisture>100||!Number.isFinite(density)||density<=0||raw===''||!Number.isFinite(yieldWeight)||yieldWeight<=0||yieldWeight>green){renderBatchEditResult(batch);$('editHint').textContent='Periksa kembali Origin, Greenbean Weight, Moisture, Density, dan Yield.';return;}if(!window.confirm('Simpan perubahan Yield dan perbarui PDF lama dengan nama file yang sama? File PDF lama akan diganti.'))return;const calculated=calculateSavedBatchYield(batch,yieldWeight,green),profile=$('editProfileSelect').value;batch.origin=origin;batch.greenBeanWeightG=green;batch.greenBean={...(batch.greenBean||{}),origin,moisturePercent:moisture,densityGL:density};batch.roastResult={...calculated,estimatedRoastProfile:['LIGHT','MEDIUM','DARK'].includes(profile)?profile:calculated.estimatedRoastProfile};batch.yieldCorrectedAt=new Date().toISOString();batch.yieldIsProvisional=false;batch.saved=true;const bean=batch.greenBean||{},pdfName=batch.driveSync?.pdf?.filename||uniqueFilename([bean.type||bean.jenis,batch.origin].filter(Boolean).join('_'),batch.startedAt,'pdf'),pdf=exportBatchPdf(batch,true,false,pdfName);batch.driveSync=batch.driveSync||{};batch.driveSync.pdf={...(batch.driveSync.pdf||{}),filename:pdfName,status:'local',message:'PDF diperbarui setelah koreksi Yield.'};persistBatches();if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.replacePdf==='function'){NitiKopiAndroid.replacePdf(pdf.encoded,pdfName);}else{const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([atob(pdf.encoded)],{type:'application/pdf'}));anchor.download=pdfName;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);}renderBatches();if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();$('batchEditPanel').hidden=true;window.__editBatchIndex=undefined;window.__editProfileManual=false;}
   function cancelMetadataEdit(){$('batchEditPanel').hidden=true;window.__editBatchIndex=undefined;window.__editProfileManual=false;}
   function renderReferenceSelector(){const sel=$('referenceBatchSelect');const current=sel.value;sel.innerHTML='<option value="">None</option>';for(let i=batches.length-1;i>=0;i--){const b=batches[i];if(!b.points||!b.points.length)continue;const label=`${b.origin||'Origin'} #${String(b.batchNumber||'').padStart(3,'0')} · ${formatDateWib(b.startedAt)}`;const opt=document.createElement('option');opt.value=i;opt.textContent=label;sel.appendChild(opt);}sel.value=current;if(!batches.some((_,idx)=>String(idx)===current))sel.value='';}
   function loadReferenceBatch(index){if(index===undefined||index===null||index===''){clearReference();return;}const idx=Number(index);if(!batches[idx])return;const b=batches[idx];referenceBatchData={bt:[],et:[]};for(const p of b.points){if(Number.isFinite(p.t)&&Number.isFinite(p.BT))referenceBatchData.bt.push({t:p.t,v:p.BT});if(Number.isFinite(p.t)&&Number.isFinite(p.ET))referenceBatchData.et.push({t:p.t,v:p.ET});}renderReferenceSelector();$('clearReferenceButton').disabled=false;draw();}
   function clearReference(){referenceBatchData=null;renderReferenceSelector();$('clearReferenceButton').disabled=true;draw();}
-  function buildBatchJsonFile(batch){if(!batch)return null;const bean=batch.greenBean||{},result=batch.roastResult||{};const batchNo=String(batch.batchNumber||'').padStart(3,'0');const payload={schema:'nitikopi-roast-log-v1',master_greenbean:{kode_bean:bean.code||'',jenis:bean.type||bean.jenis||'',origin:bean.origin||batch.origin||'',varietas:bean.variety||'',process:bean.process||'',grade:bean.grade||''},roast_batch:{batch:batchNo,tanggal:batch.roastDateWib||formatDateWib(batch.startedAt),greenbean_weight_g:Number(batch.greenBeanWeightG)||0,moisture_percent:Number(bean.moisturePercent)||0,density_g_l:Number(bean.densityGL)||0,roasted_weight_g:Number(result.yieldWeightG)||0,weight_loss_g:Number(result.weightLossG)||0,weight_loss_percent:Number(result.weightLossPercent)||0,roast_profile:result.estimatedRoastProfile||'',duration_seconds:Number(batch.durationSeconds)||0},source:{application:'NitiKopi Monitoring',format_version:1}};const json=JSON.stringify(payload,null,2),safe=value=>String(value||'batch').replace(/[^a-z0-9_-]+/gi,'-'),filename='NitiKopi-Roast-'+safe(bean.code||batch.origin)+'-'+safe(batchNo)+'.json';return {json,filename,encoded:btoa(unescape(encodeURIComponent(json)))};}
+  function buildBatchJsonFile(batch,filenameOverride=null){if(!batch)return null;const bean=batch.greenBean||{},result=batch.roastResult||{};const batchNo=String(batch.batchNumber||'').padStart(3,'0');const payload={schema:'nitikopi-roast-log-v1',master_greenbean:{kode_bean:bean.code||'',jenis:bean.type||bean.jenis||'',origin:bean.origin||batch.origin||'',varietas:bean.variety||'',process:bean.process||'',grade:bean.grade||''},roast_batch:{batch:batchNo,tanggal:batch.roastDateWib||formatDateWib(batch.startedAt),greenbean_weight_g:Number(batch.greenBeanWeightG)||0,moisture_percent:Number(bean.moisturePercent)||0,density_g_l:Number(bean.densityGL)||0,roasted_weight_g:Number(result.yieldWeightG)||0,weight_loss_g:Number(result.weightLossG)||0,weight_loss_percent:Number(result.weightLossPercent)||0,roast_profile:result.estimatedRoastProfile||'',duration_seconds:Number(batch.durationSeconds)||0},source:{application:'NitiKopi Monitoring',format_version:1}};const json=JSON.stringify(payload,null,2),safe=value=>String(value||'batch').replace(/[^a-z0-9_-]+/gi,'-'),filename=filenameOverride||batch.driveSync?.json?.filename||'NitiKopi-Roast-'+safe(bean.code||batch.origin)+'-'+safe(batchNo)+'.json';return {json,filename,encoded:btoa(unescape(encodeURIComponent(json)))};}
   function exportBatchJson(batch){const file=buildBatchJsonFile(batch);if(!file)return;if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.saveJson==='function'){NitiKopiAndroid.saveJson(file.encoded,file.filename);return;}const blob=new Blob([file.json],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=file.filename;document.body.appendChild(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
   function exportBatchPdf(batch,returnPayload=false,revision=false,filenameOverride=null){if(!batch)return;
     const truncatePdfText=(value,maxChars)=>{const source=String(value??'');return source.length>maxChars?source.slice(0,maxChars-3).trimEnd()+'...':source;};
@@ -818,7 +655,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     const pageCount=pages.length,objects=['<< /Type /Catalog /Pages 2 0 R >>','','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',`<< /Type /XObject /Subtype /Image /Width 88 /Height 80 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /ASCIIHexDecode /SMask 5 0 R /Length ${logoRgbHex.length} >>\nstream\n${logoRgbHex}\nendstream`,`<< /Type /XObject /Subtype /Image /Width 88 /Height 80 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length ${logoAlphaHex.length} >>\nstream\n${logoAlphaHex}\nendstream`],linkObjects=[];for(let index=0;index<pageCount;index++){text(pages[index],`Page ${index+1} of ${pageCount}`,520,24,7);const stream=pages[index].join('\n'),contentId=6+index*2,pageId=contentId+1,annotations=pageLinks[index].map(link=>{const id=6+pageCount*2+linkObjects.length;linkObjects.push(`<< /Type /Annot /Subtype /Link /Rect [${link.rect.join(' ')}] /Border [0 0 0] /A << /S /URI /URI (${pdfText(link.url)}) >> >>`);return `${id} 0 R`;});objects.push(`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);objects.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> /XObject << /Logo 4 0 R >> >> /Contents ${contentId} 0 R /Annots [${annotations.join(' ')}] >>`);}objects.push(...linkObjects);const pageIds=Array.from({length:pageCount},(_,index)=>`${7+index*2} 0 R`);objects[1]=`<< /Type /Pages /Kids [${pageIds.join(' ')}] /Count ${pageCount} >>`;let pdf='%PDF-1.4\n%NitiKopi\n',offsets=[0];for(let index=0;index<objects.length;index++){offsets.push(pdf.length);pdf+=`${index+1} 0 obj\n${objects[index]}\nendobj\n`;}const xref=pdf.length;pdf+=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;for(let index=1;index<offsets.length;index++)pdf+=`${String(offsets[index]).padStart(10,'0')} 00000 n \n`;pdf+=`trailer\n<< /Size ${objects.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;const bean=batch.greenBean||{};const baseFilename=uniqueFilename([bean.type||bean.jenis,batch.origin].filter(Boolean).join('_'),batch.startedAt,'pdf'),filename=filenameOverride|| (revision?baseFilename.replace(/\.pdf$/i,'_REV_'+Date.now()+'.pdf'):baseFilename),encoded=btoa(unescape(encodeURIComponent(pdf)));if(returnPayload)return {encoded,filename};batch.driveSync=batch.driveSync||{};batch.driveSync.pdf={...(batch.driveSync.pdf||{}),filename,status:batch.driveSync.pdf?.status||'local'};persistBatches();if(window.NitiKopiAndroid&&typeof window.NitiKopiAndroid.savePdf==='function'){window.NitiKopiAndroid.savePdf(encoded,filename);}else{const anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));anchor.download=filename;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);}
   }
   window.onNativeDriveFileStatus=function(batchId,mimeType,state,filename,fileId,fileUrl,message){const batch=batches.find(item=>String(item.id??item.startedAt??'')===String(batchId));if(!batch)return;batch.driveSync=batch.driveSync||{};const key=String(mimeType||'').toLowerCase().includes('pdf')?'pdf':'json';batch.driveSync[key]={status:state||'pending',filename:filename||'',fileId:fileId||'',fileUrl:fileUrl||'',message:message||''};batch.driveSync.updatedAt=new Date().toISOString();batch.driveSync.updatedAtWib=formatDateTimeWib(batch.driveSync.updatedAt);persistBatches();renderBatches();archiveStatus('Batch '+String(batch.batchNumber||'')+' · '+key.toUpperCase()+': '+driveStatusLabel(batch.driveSync[key])+(message?' · '+message:''),state!=='success');};
-  async function uploadBatchPair(index){const batch=batches[index];if(!batch)return;if(batch.yieldIsProvisional||!(Number(batch.roastResult?.yieldWeightG)>0)){alert('Koreksi dan simpan Yield aktual melalui EDIT sebelum mengunggah PDF + JSON.');return;}const config=archiveConfig();if(!config.url||!config.apiKey){archiveStatus('Isi URL Apps Script dan API key terlebih dahulu.',true);return;}try{const health=await requestMasterApi(config.url);const bridgeVersion=String(health.version||'0').split('.').map(Number);if((bridgeVersion[0]||0)<1||((bridgeVersion[0]||0)===1&&(bridgeVersion[1]||0)<11))throw new Error('Apps Script Bridge masih versi '+(health.version||'lama')+'. Deploy Bridge v1.11 agar nomor batch penuh diterima oleh unggah JSON.');const pdfFile=exportBatchPdf(batch,true),jsonFile=buildBatchJsonFile(batch);if(!pdfFile||!jsonFile)throw new Error('PDF atau JSON gagal dibuat.');const batchId=String(batch.id??batch.startedAt??(batch.batchNumber+'-'+index));batch.driveSync=batch.driveSync||{};batch.driveSync.pdf={status:'uploading',filename:pdfFile.filename,fileId:'',fileUrl:'',message:''};batch.driveSync.json={status:'uploading',filename:jsonFile.filename,fileId:'',fileUrl:'',message:''};batch.driveSync.updatedAt=new Date().toISOString();batch.driveSync.updatedAtWib=formatDateTimeWib(batch.driveSync.updatedAt);persistBatches();renderBatches();if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.saveAndUploadBatchPair==='function'){archiveStatus('Mengirim PDF + JSON final batch '+String(batch.batchNumber||'')+' ke penyimpanan lokal dan Google Drive…');NitiKopiAndroid.saveAndUploadBatchPair(pdfFile.encoded,pdfFile.filename,jsonFile.encoded,jsonFile.filename,config.url,config.apiKey,batchId);}else{batch.driveSync.pdf.status='pending';batch.driveSync.json.status='pending';batch.driveSync.pdf.message='Memerlukan APK Android';batch.driveSync.json.message='Memerlukan APK Android';persistBatches();renderBatches();archiveStatus('Fitur unggah pasangan PDF + JSON memerlukan APK Android NitiArtisan.',true);}}catch(error){archiveStatus('Gagal menyiapkan PDF + JSON: '+error.message,true);}}
+  async function uploadBatchPair(index){const batch=batches[index];if(!batch)return;if(batch.yieldIsProvisional||!(Number(batch.roastResult?.yieldWeightG)>0)){archiveStatus('Batch '+String(batch.batchNumber||'')+' dilewati: Yield aktual belum disimpan.',true);return;}const config=archiveConfig();if(!config.url||!config.apiKey){archiveStatus('Isi URL Apps Script dan API key terlebih dahulu.',true);return;}try{const pdfFile=exportBatchPdf(batch,true,false,batch.driveSync?.pdf?.filename||null),jsonFile=buildBatchJsonFile(batch,batch.driveSync?.json?.filename||null);if(!pdfFile||!jsonFile)throw new Error('PDF atau JSON gagal dibuat.');const batchId=String(batch.id??batch.startedAt??(batch.batchNumber+'-'+index));batch.driveSync=batch.driveSync||{};batch.driveSync.pdf={...(batch.driveSync.pdf||{}),status:'uploading',filename:pdfFile.filename,fileId:'',fileUrl:'',message:''};batch.driveSync.json={...(batch.driveSync.json||{}),status:'uploading',filename:jsonFile.filename,fileId:'',fileUrl:'',message:''};batch.driveSync.updatedAt=new Date().toISOString();batch.driveSync.updatedAtWib=formatDateTimeWib(batch.driveSync.updatedAt);persistBatches();renderBatches();if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.saveAndUploadBatchPair==='function'){archiveStatus('Mengirim PDF + JSON final batch '+String(batch.batchNumber||'')+' ke Google Drive…');NitiKopiAndroid.saveAndUploadBatchPair(pdfFile.encoded,pdfFile.filename,jsonFile.encoded,jsonFile.filename,config.url,config.apiKey,batchId);}else{batch.driveSync.pdf.status='pending';batch.driveSync.json.status='pending';batch.driveSync.pdf.message='Memerlukan APK Android';batch.driveSync.json.message='Memerlukan APK Android';persistBatches();renderBatches();archiveStatus('Fitur upload PDF + JSON memerlukan APK Android NitiArtisan.',true);}}catch(error){archiveStatus('Gagal menyiapkan PDF + JSON: '+error.message,true);}}
   function draw(){const c=$('chart'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;if(!r.width||!r.height)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const w=r.width,h=r.height;ctx.clearRect(0,0,w,h);
     const left=39,right=12,top=15,bottom=27,pw=w-left-right,ph=h-top-bottom;ctx.font='10px system-ui';ctx.lineWidth=1;
     const viewportSeconds=10*60,anchorRatio=.425,yMin=70,yMax=320,yTicks=[70,120,170,220,270,320],latestT=points.reduce((latest,p)=>Number.isFinite(p.t)?Math.max(latest,p.t):latest,0),viewStart=latestT-anchorRatio*viewportSeconds,viewEnd=viewStart+viewportSeconds;
@@ -844,7 +681,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
   $('yieldWeight').addEventListener('input',recalculateYield);
   $('saveButton').onclick=()=>{if(!activeBatch||running||$('saveButton').disabled)return;recalculateYield();if($('saveButton').disabled)return;finishBatch();};
   $('resetButton').onclick=()=>{if(running)return;if(activeBatch&&!activeBatch.saved){$('saveHint').textContent='Save this dropped batch before starting a new batch.';return;}resetView();};
-  $('editYieldWeight').addEventListener('input',()=>{const index=window.__editBatchIndex;if(index!==undefined&&batches[index])renderBatchEditResult(batches[index]);});$('saveEditButton').onclick=saveMetadataEdit;$('cancelEditButton').onclick=cancelMetadataEdit;$('closeEditButton').onclick=cancelMetadataEdit;$('batchEditPanel').addEventListener('click',event=>{if(event.target===$('batchEditPanel'))cancelMetadataEdit();});$('referenceBatchSelect').onchange=function(){loadReferenceBatch(this.value);};$('clearReferenceButton').onclick=clearReference;
+  ['editOrigin','editGreenWeightDisplay','editMoistureDisplay','editDensityDisplay','editYieldWeight'].forEach(id=>$(id).addEventListener('input',()=>{const index=window.__editBatchIndex;if(index!==undefined&&batches[index])renderBatchEditResult(batches[index]);}));$('editProfileSelect').addEventListener('change',()=>{window.__editProfileManual=true;$('editProfile').textContent=$('editProfileSelect').value;});$('saveEditButton').onclick=saveMetadataEdit;$('cancelEditButton').onclick=cancelMetadataEdit;$('closeEditButton').onclick=cancelMetadataEdit;$('batchEditPanel').addEventListener('click',event=>{if(event.target===$('batchEditPanel'))cancelMetadataEdit();});$('referenceBatchSelect').onchange=function(){loadReferenceBatch(this.value);};$('clearReferenceButton').onclick=clearReference;
   function clearReconnect(){if(retryTimer){clearTimeout(retryTimer);retryTimer=null;}}
   function scheduleReconnect(){if(!connectionHost){wsDiag('reconnect skipped: no host');setState('DISCONNECTED');return;}if(retryTimer){return;}wsDiag('reconnect scheduled',{host:connectionHost,delayMs:RECONNECT_DELAY_MS});setState('CONNECTING');retryTimer=setTimeout(()=>{retryTimer=null;connectWebSocket(connectionHost);},RECONNECT_DELAY_MS);}
   function connectWebSocket(host=connectionHost,force=false){
@@ -902,7 +739,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
   const logoBits='AAAAAHwAAAAAAAAAAMAH/4AAAAAP/AAD8B4/4AAAAH/+AA/wMA/4AAAB//8AP/BgA/wAAAc//wB/8MAB/AAACAf/AP/xgAH+AAAAA/8Bn/MAAP8AAAAD/wMP8wAAfwABAAH/AA/2AAB/gAIAAP4AD/YAAH+ABgAAfAAP9AAAP4AcAAAAAA/8AAA/wDgAAAAAD/wAAD/AeAAAAAAP+AAAP8D4AAAAAA/4AAA/wfAAAAAAD/gAAD/B8AAAAAAP+AAAP8PwAAAAAAf4AAA/w/AAAAAAB/gAAD/H8AAAAAAH8AAAP8fwAAAAAAfwAAA/x/AAAAAAB/AAAD/H8AAAAAAP8AAAP8fwAAAAAA/wAAA/x/AAAAAAD/AAAD/H8AAAAAAP8AAAH8fwAAAAAA/wAAAfx/AAAAAAD/AAAB/H8AAAAAAP8AAAH8fwAAAAAA/wAAAf5/AAAAAAD/AAAA/n8AAAAAAP8AAAD+fwAAAAAA/wAAAH9/AAAAAAD+AAAAfz8AAAAAAf4AAAA/PwAAAAAB/gAAAD+/AAAAAAH+AAAAH58AAAAAAfwAAAAP3wAAAAAD/AAAAAfvAAAAAAP4AAAAA/8AAAAAB/AAAAAA/wAAAAAH4AAAAAB/AAAAAA/AAAAAAB+AAAAAfgAAAAAAA8AAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcDAYGAAAAAAYAABwMBgYAAAAABgAAAAwABgAAAAAAAnAIHgYGMA4BmAIH+Bw/BgZwP4H+Bge8HBwGBnBzge4HBxwcDAYH4HHBxwcHHBwMBgfAYcGHBwccHAwGB+BhwYcHBxwcDAYHcGHBhwcHHBwMBgZwccHHBwccHA8GBjg/gf4HBxwcD4YGGD8BvAYAAAACAAAABAGAAAAAAAAAAAAAAYAAAAAAAAAAAAABgAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAABxwcOGHDiQAAAAAHFjYoY2OJAAAAAAQyHjhD4gsAAAAABDI2DEMCDgAAAAAEHj4sY+IGAAAAAAAMEBgggAYAAAAAAAAAAAAADAAAA==';
   const logoCanvas=$('logo'),logoCtx=logoCanvas.getContext('2d'),logoBytes=Uint8Array.from(atob(logoBits),c=>c.charCodeAt(0));logoCtx.fillStyle='#c6f36a';for(let i=0;i<logoCanvas.width*logoCanvas.height;i++)if(logoBytes[i>>3]&(0x80>>(i&7)))logoCtx.fillRect(i%logoCanvas.width,Math.floor(i/logoCanvas.width),1,1);
   $('exportWsLog').onclick=()=>{const firmwareLines=readFirmwareLog().map(event=>`${event.timestamp||'--'} | ${event.level||'WARN'} | ${event.component||'WEBSOCKET'} | ${event.code||'DIAGNOSTIC_GAP'} | ${event.message||''} | ${event.detail||''}`),wsLines=readWsLog();const content=['FIRMWARE DIAGNOSTICS',...firmwareLines,'','DASHBOARD / WEBSOCKET DIAGNOSTICS',...wsLines];const blob=new Blob([content.join('\n')],{type:'text/plain;charset=utf-8'}),anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download=`nitikopi-diagnostic-log-${Date.now()}.txt`;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);};
-   window.addEventListener('pagehide',()=>{wsDiag('pagehide: clearing reconnect and closing socket');clearReconnect();if(ws){const socket=ws;ws=null;socket.onclose=null;socket.onerror=null;socket.onmessage=null;socket.close();}});setInterval(paintTimer,250);updateWibClock();setInterval(updateWibClock,1000);window.addEventListener('resize',draw);setRoastInputCollapsed(false);updateManualControlAvailability();renderSavedRoastInputs();initMasterGreenbean();initRoastArchive();initAppUpdater();renderBatches();renderReferenceSelector();draw();wsDiag('auto-connect invocation',{href:window.location.href,hostname:window.location.hostname,connectionHost});if(connectionHost && !(window.NitiKopiAndroid && NitiKopiAndroid.isDemoBuild()))connectWebSocket(connectionHost);else wsDiag('auto-connect skipped: demo build or empty connectionHost');
+   window.addEventListener('pagehide',()=>{wsDiag('pagehide: clearing reconnect and closing socket');clearReconnect();if(ws){const socket=ws;ws=null;socket.onclose=null;socket.onerror=null;socket.onmessage=null;socket.close();}});setInterval(paintTimer,250);updateWibClock();setInterval(updateWibClock,1000);window.addEventListener('resize',draw);setRoastInputCollapsed(false);updateManualControlAvailability();renderSavedRoastInputs();initMasterGreenbean();initRoastArchive();initAppUpdater();renderBatches();renderReferenceSelector();draw();wsDiag('auto-connect invocation',{href:window.location.href,hostname:window.location.hostname,connectionHost});if(connectionHost && !(window.NitiKopiAndroid && NitiKopiAndroid.isDemoBuild())&&new URLSearchParams(window.location.search).get('demo')!=='1')connectWebSocket(connectionHost);else wsDiag('auto-connect skipped: demo build or empty connectionHost');
 
   // v1.0.6 presentation layer: view switching and compact controls only.
   (function initV106Presentation(){
@@ -913,8 +750,44 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     const roastInputPanel=$('roastInputPanel');
     const chartPanel=mainSection&&mainSection.querySelector('.chart-panel');
     const aromaPanel=mainSection&&mainSection.querySelector('.aroma-log-panel');
+    const resultsPanel=$('resultsPanel');
+    addScreen1ArrowToggle(resultsPanel,'ROAST RESULTS');
+    addScreen1ArrowToggle(chartPanel,'ROAST GRAPH');
+    addScreen1ArrowToggle(aromaPanel,'AROMA / NOTES');
+
     const controls=primaryPanel&&primaryPanel.querySelector('.controls');
     const resetButton=$('resetButton');
+    // Simple up/down arrow collapse controls for visible Screen 1 panels.
+    function addScreen1ArrowToggle(panel,title){
+      if(!panel||panel.dataset.screen1Toggle==='1')return;
+      const content=document.createElement('div');
+      content.className='screen1-collapse-content';
+      while(panel.firstChild)content.appendChild(panel.firstChild);
+      const head=document.createElement('div');
+      head.className='screen1-collapse-head';
+      const heading=document.createElement('h3');
+      heading.className='screen1-collapse-title';
+      heading.textContent=title;
+      const toggle=document.createElement('button');
+      toggle.type='button';
+      toggle.className='screen1-collapse-toggle';
+      toggle.textContent='↑';
+      toggle.setAttribute('aria-label','Minimalkan '+title);
+      toggle.setAttribute('aria-expanded','true');
+      head.append(heading,toggle);
+      panel.append(head,content);
+      panel.dataset.screen1Toggle='1';
+      toggle.addEventListener('click',()=>{
+        const collapsed=!content.hidden;
+        content.hidden=collapsed;
+        toggle.textContent=collapsed?'↓':'↑';
+        toggle.setAttribute('aria-expanded',String(!collapsed));
+        toggle.setAttribute('aria-label',(collapsed?'Buka ':'Minimalkan ')+title);
+        panel.classList.toggle('screen1-is-collapsed',collapsed);
+        if(!collapsed&&panel.classList.contains('chart-panel'))requestAnimationFrame(()=>draw());
+      });
+    }
+
     const manualPanel=$('manualControlPanel');
     if(!app||!grid||!mainSection||!primaryPanel||!roastInputPanel||!chartPanel||!controls||!manualPanel)return;
 
@@ -954,89 +827,24 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     demoButton.textContent='DEMO ROAST / PDF';
     demoButton.title='Simulasi batch lokal tanpa mengirim perintah ke ESP32.';
     startActions.appendChild(demoButton);
-    const isDemoApk=!!(window.NitiKopiAndroid&&NitiKopiAndroid.isDemoBuild());
+    const isDemoApk=!!(window.NitiKopiAndroid&&NitiKopiAndroid.isDemoBuild())||new URLSearchParams(window.location.search).get('demo')==='1';
     if(isDemoApk)startButton.hidden=true;else demoButton.hidden=true;
-    const resultsPanel=$('resultsPanel');
-    if(resetButton&&resultsPanel){const resultActions=resultsPanel.querySelector('.controls');if(resultActions)resultActions.appendChild(resetButton);else resultsPanel.appendChild(resetButton);}
-    let archivePanel=$('roastArchivePanel');
+    const demoResultsPanel=$('resultsPanel');
+    if(resetButton&&demoResultsPanel){const resultActions=demoResultsPanel.querySelector('.controls');if(resultActions)resultActions.appendChild(resetButton);else demoResultsPanel.appendChild(resetButton);}
+    const archivePanel=$('roastArchivePanel');
     if(archivePanel){
-      const syncDetails=document.createElement('details');
-      syncDetails.id='roastArchivePanel';
-      syncDetails.className=archivePanel.className+' sync-google-panel';
-      syncDetails.setAttribute('aria-label','Sync Google');
-      const syncSummary=document.createElement('summary');
-      syncSummary.className='master-config-summary';
-      syncSummary.innerHTML='<span>SYNC GOOGLE</span><span class="sync-summary-counts">PDF <b id="archivePdfCountSummary">0</b> · JSON <b id="archiveJsonCountSummary">0</b></span>';
-      const syncContent=document.createElement('div');
-      syncContent.className='sync-google-content';
-      while(archivePanel.firstChild)syncContent.appendChild(archivePanel.firstChild);
-      syncDetails.append(syncSummary,syncContent);
-      archivePanel.replaceWith(syncDetails);
-      archivePanel=syncDetails;
       archivePanel.querySelectorAll('.archive-column').forEach(column=>{
         const content=column.querySelector('.archive-column-content'),toggle=column.querySelector('.archive-toggle');
-        content.hidden=true;column.classList.add('is-collapsed');
-        toggle.textContent='LIHAT';toggle.setAttribute('aria-expanded','false');
+        content.removeAttribute('hidden');column.classList.add('is-collapsed');toggle.textContent='EXPAND';toggle.setAttribute('aria-expanded','false');
         toggle.addEventListener('click',()=>{
-          const collapsed=content.hidden;content.hidden=!collapsed;column.classList.toggle('is-collapsed',!collapsed);
-          toggle.textContent=collapsed?'MINIMIZE':'LIHAT';toggle.setAttribute('aria-expanded',String(collapsed));
+          const expanding=column.classList.contains('is-collapsed');
+          column.classList.toggle('is-collapsed',!expanding);
+          toggle.textContent=expanding?'MINIMIZE':'EXPAND';toggle.setAttribute('aria-expanded',String(expanding));
         });
       });
-      const mirrorArchiveCounts=()=>{
-        const pdf=$('archivePdfCount'),json=$('archiveJsonCount');
-        const pdfSummary=$('archivePdfCountSummary'),jsonSummary=$('archiveJsonCountSummary');
-        if(pdf&&pdfSummary)pdfSummary.textContent=pdf.textContent;
-        if(json&&jsonSummary)jsonSummary.textContent=json.textContent;
-      };
-      mirrorArchiveCounts();
-      new MutationObserver(mirrorArchiveCounts).observe(archivePanel,{subtree:true,childList:true,characterData:true});
     }
-    let historyPanel=$('batches')?.closest('.panel');
-    if(historyPanel){
-      const details=document.createElement('details');
-      details.id='dataRoastingPanel';
-      details.className='panel data-roasting-panel';
-      details.setAttribute('aria-label','Data Roasting');
-      const summary=document.createElement('summary');
-      summary.className='master-config-summary';
-      summary.innerHTML='<span>DATA ROASTING</span><span class="history-summary-count">BATCH <b id="roastBatchCountSummary">0</b></span>';
-      const historyContent=document.createElement('div');
-      historyContent.id='roastHistoryContent';
-      const historyList=$('batches');
-      const historyActions=document.createElement('div');
-      historyActions.className='archive-actions history-import-actions';
-      const importPdf=document.createElement('button');
-      importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';
-      importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});
-      const importJson=document.createElement('button');
-      importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';
-      importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});
-      historyActions.append(importPdf,importJson);
-      historyContent.appendChild(historyActions);
-      details.append(summary,historyContent);
-      historyPanel.id='dataRoastingPanel';
-      historyPanel.replaceWith(details);
-      historyPanel=details;
-      const batchSection=document.createElement('section');
-      batchSection.className='data-roasting-section roast-batch-section';
-      const batchHeading=document.createElement('div');
-      batchHeading.className='data-roasting-subheading';
-      batchHeading.innerHTML='<strong>RIWAYAT BATCH</strong>';
-      batchSection.append(batchHeading,historyList);
-      historyContent.appendChild(batchSection);
-      const localArchive=document.createElement('section');
-      localArchive.className='local-roast-archive data-roasting-section';
-      localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div class="archive-import-tools" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0"><button id="importRoastPdfButton" class="button subtle" type="button">IMPORT PDF</button><button id="importRoastJsonButton" class="button subtle" type="button">IMPORT JSON PASANGAN</button><input id="importRoastPdfInput" type="file" accept="application/pdf,.pdf" hidden><input id="importRoastJsonInput" type="file" accept="application/json,.json" hidden></div><p class="small-note">PDF sumber tidak diubah. Jika tersedia, pilih JSON pasangan untuk mengisi data batch, marker, dan kurva. Tanpa JSON, data PDF harus dimasukkan atau dikoreksi manual; teks PDF belum diekstrak otomatis.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';
-      historyContent.appendChild(localArchive);
-      const mirrorBatchCount=()=>{
-        const count=historyList?.children.length||0;
-        const target=$('roastBatchCountSummary');
-        if(target)target.textContent=String(count);
-      };
-      mirrorBatchCount();
-      if(historyList)new MutationObserver(mirrorBatchCount).observe(historyList,{subtree:true,childList:true});
-      if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();
-    }
+    const historyPanel=$('batches')?.closest('.panel');
+    if(historyPanel){const historyHead=document.createElement('div');historyHead.className='history-heading';const historyTitle=document.createElement('strong');historyTitle.textContent='RIWAYAT ROASTING';const historyActions=document.createElement('div');historyActions.className='archive-actions';const importPdf=document.createElement('button');importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const importJson=document.createElement('button');importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const toggle=document.createElement('button');toggle.type='button';toggle.className='button subtle';toggle.id='toggleRoastHistory';toggle.setAttribute('aria-expanded','true');toggle.textContent='MINIMIZE';historyActions.append(importPdf,importJson,toggle);historyHead.append(historyTitle,historyActions);const historyContent=document.createElement('div');historyContent.id='roastHistoryContent';const historyList=$('batches');historyPanel.innerHTML='';historyPanel.append(historyHead,historyContent);historyContent.appendChild(historyList);const localArchive=document.createElement('section');localArchive.className='local-roast-archive';localArchive.innerHTML='<div class="archive-heading"><strong>ARSIP LOKAL <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';historyContent.appendChild(localArchive);toggle.addEventListener('click',()=>{const collapsed=historyContent.hidden;historyContent.hidden=!collapsed;toggle.textContent=collapsed?'MINIMIZE':'SHOW HISTORY';toggle.setAttribute('aria-expanded',String(collapsed));historyPanel.classList.toggle('history-collapsed',!collapsed);});if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();}
     startForm.appendChild(startActions);
     startView.appendChild(startForm);
     if(archivePanel){startView.appendChild(archivePanel);renderDriveArchiveLists();}
@@ -1116,6 +924,10 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     demoButton.addEventListener('click',()=>{
       if(!isDemoApk)return;
       if(running||(activeBatch&&!activeBatch.saved)){alert('Selesaikan atau reset batch yang sedang berjalan sebelum memulai simulator.');return;}
+      const demoBeanCode='DEMO-LAWU-NATURAL';
+      if(!masterBeans.some(bean=>String(bean.code)===demoBeanCode))masterBeans=[...masterBeans,{code:demoBeanCode,type:'arabika',origin:'DEMO • LAWU NATURAL',variety:'Demo Blend',process:'Natural',grade:'DEMO',status:'tersedia'}];
+      renderMasterBeans(demoBeanCode);
+      $('batchNumber').value='DEMO-'+String(Date.now());
       $('origin').value='DEMO • LAWU NATURAL';
       $('beanWeight').value='1000';
       $('moisture').value='11.5';
@@ -1143,7 +955,6 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
           manualControlSelections={GAS:manualControlValue('GAS'),AIRFLOW:manualControlValue('AIRFLOW')};
           renderAromaNotes();
           const phaseSchedule=[
-            {at:20,name:'TP'},
             {at:70,name:'YELLOWING'},
             {at:170,name:'BROWNING'},
             {at:290,name:'FC'},
@@ -1165,7 +976,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
             demoEt=Math.max(140,Math.min(245,demoEt+etRate*dt/60));
             readings={BT:demoBt,ET:demoEt,DBT:(demoBt-previousBt)*60/dt,DET:(demoEt-previousEt)*60/dt};
             addReading({BT:readings.BT,ET:readings.ET,DBT:readings.DBT,DET:readings.DET});
-            while(nextPhase<phaseSchedule.length&&t>=phaseSchedule[nextPhase].at&&running){
+            while(phaseIndex>=2&&nextPhase<phaseSchedule.length&&t>=phaseSchedule[nextPhase].at&&running){
               const scheduled=phaseSchedule[nextPhase];
               recordPhase(phaseIndex,{elapsed:scheduled.at,t:scheduled.at,timestamp:new Date(startedAt+scheduled.at*1000).toISOString(),bt:readings.BT,et:readings.ET,dbt:readings.DBT,det:readings.DET});
               nextPhase++;
