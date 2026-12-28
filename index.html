@@ -408,7 +408,7 @@
 
 
 <style id="layout1-panel-spacing-scroll">
-/* Layout 1: separate cards with a consistent vertical rhythm. */
+/* Layout 1: accordion panels follow the MASTER GREENBEAN pattern. */
 .start-view{
   display:flex!important;
   flex-direction:column!important;
@@ -430,57 +430,58 @@
   flex:0 0 auto!important;
   align-self:stretch!important;
 }
-.start-view > #roastArchivePanel{margin-top:0!important}
-.start-view > #dataRoastingPanel{margin-top:0!important}
+#roastArchivePanel > summary,
+#dataRoastingPanel > summary,
+#appUpdatePanel > summary{
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:var(--green);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.1em;
+}
+#roastArchivePanel > summary::-webkit-details-marker,
+#dataRoastingPanel > summary::-webkit-details-marker,
+#appUpdatePanel > summary::-webkit-details-marker{display:none}
+#roastArchivePanel > summary:after,
+#dataRoastingPanel > summary:after,
+#appUpdatePanel > summary:after{content:'＋';font-size:15px;line-height:1}
+#roastArchivePanel[open] > summary:after,
+#dataRoastingPanel[open] > summary:after,
+#appUpdatePanel[open] > summary:after{content:'−'}
 #roastArchivePanel .archive-columns{
   display:grid!important;
   grid-template-columns:minmax(0,1fr)!important;
   gap:9px!important;
   margin-top:10px!important;
 }
-#roastArchivePanel .archive-column{
-  width:100%!important;
-  min-width:0!important;
-}
-#roastArchivePanel .archive-column-content{
-  max-height:190px!important;
-  overflow-y:auto!important;
-  overflow-x:hidden!important;
-  overscroll-behavior:contain;
-  scrollbar-gutter:stable;
-}
+#roastArchivePanel .archive-column{width:100%!important;min-width:0!important}
+#roastArchivePanel .archive-column-content{max-height:none!important;overflow:visible!important}
 #roastArchivePanel .archive-column-content[hidden],
 #dataRoastingPanel #roastHistoryContent[hidden]{display:none!important}
-#dataRoastingPanel #roastHistoryContent{
-  display:block!important;
-  max-height:310px;
-  overflow-y:auto;
-  overflow-x:hidden;
-  overscroll-behavior:contain;
-  scrollbar-gutter:stable;
-}
-#dataRoastingPanel #roastHistoryContent[hidden]{
-  display:none!important;
-}
-#dataRoastingPanel .history-heading{
-  min-width:0;
-  flex-wrap:wrap;
-}
-#dataRoastingPanel .history-heading .archive-actions{
-  min-width:0;
-  flex-wrap:wrap;
-}
-#roastArchivePanel .archive-heading,
-#dataRoastingPanel .history-heading{
-  gap:8px;
-}
-@media(max-width:600px){
-  .start-view{gap:12px!important}
-  #roastArchivePanel .archive-column-content{max-height:160px!important}
-  #dataRoastingPanel #roastHistoryContent{max-height:260px}
-}
+#dataRoastingPanel #roastHistoryContent{display:block!important;max-height:none!important;overflow:visible!important}
+#dataRoastingPanel #roastHistoryContent[hidden]{display:none!important}
+#dataRoastingPanel .history-heading{min-width:0;flex-wrap:wrap}
+#dataRoastingPanel .history-heading .archive-actions{min-width:0;flex-wrap:wrap}
+#roastArchivePanel .archive-heading,#dataRoastingPanel .history-heading{gap:8px}
+.app-update-summary{list-style:none;cursor:pointer}
+.app-update-summary::-webkit-details-marker{display:none}
+@media(max-width:600px){.start-view{gap:12px!important}}
 </style>
 
+<style id="layout1-accordion-summary-polish">
+#roastArchivePanel,#dataRoastingPanel,#appUpdatePanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel, #151b16)}
+#roastArchivePanel > summary,#dataRoastingPanel > summary{min-height:22px}
+.sync-summary-counts,.history-summary-count{color:var(--muted);font-size:9px;letter-spacing:.06em;font-weight:700;white-space:nowrap}
+.sync-summary-counts b,.history-summary-count b{color:var(--cream);font-variant-numeric:tabular-nums}
+.sync-google-content{margin-top:10px}
+.history-import-actions{margin:0 0 12px;display:flex;gap:7px;flex-wrap:wrap}
+#appUpdatePanel > summary{min-height:22px}
+</style>
 </head>
 <body>
 <main class="app">
@@ -528,7 +529,7 @@
       <div class="panel" id="roastArchivePanel"><div class="archive-actions"><button id="syncRoastArchive" class="button primary" type="button">SYNC GOOGLE</button></div><p id="roastArchiveStatus" class="archive-status" aria-live="polite">PDF dan JSON disinkronkan melalui daftar serta ID file masing-masing.</p><div class="archive-columns"><section class="archive-column is-collapsed" id="archivePdfPanel"><header class="archive-heading"><strong>ARSIP PDF <span id="archivePdfCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchivePdfFiles" hidden><div class="empty">Tekan SYNC GOOGLE untuk membaca PDF.</div></div></section><section class="archive-column is-collapsed" id="archiveJsonPanel"><header class="archive-heading"><strong>ARSIP JSON <span id="archiveJsonCount">0</span></strong><button type="button" class="button subtle archive-toggle" aria-expanded="false">EXPAND</button></header><div class="archive-column-content" id="roastArchiveJsonFiles" hidden><div class="empty">Tekan SYNC GOOGLE untuk membaca JSON.</div></div></section></div></div>
     </aside>
   </div>
-<div class="batch-edit-overlay" id="batchEditPanel" hidden role="dialog" aria-modal="true" aria-labelledby="batchEditTitle"><div class="batch-edit-dialog"><div class="batch-edit-header"><div><div class="eyebrow">RIWAYAT ROASTING</div><h2 id="batchEditTitle">EDIT PDF ROASTING</h2></div><button id="closeEditButton" class="button subtle" type="button" aria-label="Tutup">✕</button></div><div class="batch-edit-fields"><div class="bean-field"><label for="editOrigin">ORIGIN / MASTER GREENBEAN (TETAP)</label><input id="editOrigin" type="text" readonly aria-readonly="true"></div><div class="bean-field"><label for="editGreenWeightDisplay">GREENBEAN WEIGHT (g) · TERKUNCI</label><input id="editGreenWeightDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editMoistureDisplay">MOISTURE (%) · TERKUNCI</label><input id="editMoistureDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editDensityDisplay">DENSITY (g/L) · TERKUNCI</label><input id="editDensityDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editYieldWeight">ROASTBEAN WEIGHT / ACTUAL YIELD (g) · EDITABLE</label><input id="editYieldWeight" type="number" min="0.1" step="0.1" inputmode="decimal" required></div><div class="bean-field"><label for="editProfileSelect">ROAST PROFILE · OTOMATIS</label><select id="editProfileSelect" disabled><option value="LIGHT">LIGHT</option><option value="MEDIUM">MEDIUM</option><option value="DARK">DARK</option></select></div></div><div class="result-grid"><div class="result"><span>GREENBEAN</span><strong id="editResultBean">-- g</strong></div><div class="result"><span>ROASTBEAN / YIELD</span><strong id="editResultYield">-- g</strong></div><div class="result"><span>WEIGHT LOSS</span><strong id="editResultLossG">-- g</strong></div><div class="result"><span>SUSUT</span><strong id="editResultLossPct">-- %</strong></div></div><div class="profile-result"><span>ROAST PROFILE</span><strong id="editProfile">--</strong><small>Dihitung otomatis dari Weight Loss berdasarkan Yield aktual.</small></div><div class="controls"><button id="saveEditButton" class="button primary" type="button">SIMPAN &amp; BUAT PDF REVISI</button><button id="cancelEditButton" class="button subtle" type="button">BATAL</button></div><div id="editHint" class="small-note" aria-live="polite"></div></div></div><details id="appUpdatePanel" class="panel app-update-panel"><summary class="app-update-summary"><span><strong>PEMERIKSAAN UPDATE · NITIARTISAN V1.4</strong><small>Periksa versi aplikasi terbaru</small></span><span class="app-update-chevron">EXPAND</span></summary><div class="app-update-content"><div class="app-update-row"><div><div class="eyebrow">NITIARTISAN · VERSI 1.4</div><div class="app-update-description">Aplikasi roasting dan monitoring NitiKopi</div></div><button id="checkAppUpdate" class="button primary app-update-button" type="button">PERIKSA UPDATE</button></div><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite">Versi aplikasi: 1.4 · Tekan PERIKSA UPDATE untuk mencari pembaruan.</p></div></details>
+<div class="batch-edit-overlay" id="batchEditPanel" hidden role="dialog" aria-modal="true" aria-labelledby="batchEditTitle"><div class="batch-edit-dialog"><div class="batch-edit-header"><div><div class="eyebrow">RIWAYAT ROASTING</div><h2 id="batchEditTitle">EDIT PDF ROASTING</h2></div><button id="closeEditButton" class="button subtle" type="button" aria-label="Tutup">✕</button></div><div class="batch-edit-fields"><div class="bean-field"><label for="editOrigin">ORIGIN / MASTER GREENBEAN (TETAP)</label><input id="editOrigin" type="text" readonly aria-readonly="true"></div><div class="bean-field"><label for="editGreenWeightDisplay">GREENBEAN WEIGHT (g) · TERKUNCI</label><input id="editGreenWeightDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editMoistureDisplay">MOISTURE (%) · TERKUNCI</label><input id="editMoistureDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editDensityDisplay">DENSITY (g/L) · TERKUNCI</label><input id="editDensityDisplay" type="number" readonly aria-readonly="true"></div><div class="bean-field"><label for="editYieldWeight">ROASTBEAN WEIGHT / ACTUAL YIELD (g) · EDITABLE</label><input id="editYieldWeight" type="number" min="0.1" step="0.1" inputmode="decimal" required></div><div class="bean-field"><label for="editProfileSelect">ROAST PROFILE · OTOMATIS</label><select id="editProfileSelect" disabled><option value="LIGHT">LIGHT</option><option value="MEDIUM">MEDIUM</option><option value="DARK">DARK</option></select></div></div><div class="result-grid"><div class="result"><span>GREENBEAN</span><strong id="editResultBean">-- g</strong></div><div class="result"><span>ROASTBEAN / YIELD</span><strong id="editResultYield">-- g</strong></div><div class="result"><span>WEIGHT LOSS</span><strong id="editResultLossG">-- g</strong></div><div class="result"><span>SUSUT</span><strong id="editResultLossPct">-- %</strong></div></div><div class="profile-result"><span>ROAST PROFILE</span><strong id="editProfile">--</strong><small>Dihitung otomatis dari Weight Loss berdasarkan Yield aktual.</small></div><div class="controls"><button id="saveEditButton" class="button primary" type="button">SIMPAN &amp; BUAT PDF REVISI</button><button id="cancelEditButton" class="button subtle" type="button">BATAL</button></div><div id="editHint" class="small-note" aria-live="polite"></div></div></div><details id="appUpdatePanel" class="panel app-update-panel"><summary class="app-update-summary"><span><strong>PEMERIKSAAN UPDATE · NITIARTISAN V1.4</strong><small>Periksa versi aplikasi terbaru</small></span><span class="app-update-chevron">BUKA</span></summary><div class="app-update-content"><div class="app-update-row"><div><div class="eyebrow">NITIARTISAN · VERSI 1.4</div><div class="app-update-description">Aplikasi roasting dan monitoring NitiKopi</div></div><button id="checkAppUpdate" class="button primary app-update-button" type="button">PERIKSA UPDATE</button></div><p id="appUpdateStatus" class="app-update-status" role="status" aria-live="polite">Versi aplikasi: 1.4 · Tekan PERIKSA UPDATE untuk mencari pembaruan.</p></div></details>
 </main>
 <script>
 (()=>{
@@ -974,19 +975,85 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     if(isDemoApk)startButton.hidden=true;else demoButton.hidden=true;
     const resultsPanel=$('resultsPanel');
     if(resetButton&&resultsPanel){const resultActions=resultsPanel.querySelector('.controls');if(resultActions)resultActions.appendChild(resetButton);else resultsPanel.appendChild(resetButton);}
-    const archivePanel=$('roastArchivePanel');
+    let archivePanel=$('roastArchivePanel');
     if(archivePanel){
+      const syncDetails=document.createElement('details');
+      syncDetails.id='roastArchivePanel';
+      syncDetails.className=archivePanel.className+' sync-google-panel';
+      syncDetails.setAttribute('aria-label','Sync Google');
+      const syncSummary=document.createElement('summary');
+      syncSummary.className='master-config-summary';
+      syncSummary.innerHTML='<span>SYNC GOOGLE</span><span class="sync-summary-counts">PDF <b id="archivePdfCountSummary">0</b> · JSON <b id="archiveJsonCountSummary">0</b></span>';
+      const syncContent=document.createElement('div');
+      syncContent.className='sync-google-content';
+      while(archivePanel.firstChild)syncContent.appendChild(archivePanel.firstChild);
+      syncDetails.append(syncSummary,syncContent);
+      archivePanel.replaceWith(syncDetails);
+      archivePanel=syncDetails;
       archivePanel.querySelectorAll('.archive-column').forEach(column=>{
         const content=column.querySelector('.archive-column-content'),toggle=column.querySelector('.archive-toggle');
-        content.hidden=true;column.classList.add('is-collapsed');toggle.textContent='LIHAT';toggle.setAttribute('aria-expanded','false');
+        content.hidden=true;column.classList.add('is-collapsed');
+        toggle.textContent='LIHAT';toggle.setAttribute('aria-expanded','false');
         toggle.addEventListener('click',()=>{
           const collapsed=content.hidden;content.hidden=!collapsed;column.classList.toggle('is-collapsed',!collapsed);
           toggle.textContent=collapsed?'MINIMIZE':'LIHAT';toggle.setAttribute('aria-expanded',String(collapsed));
         });
       });
+      const mirrorArchiveCounts=()=>{
+        const pdf=$('archivePdfCount'),json=$('archiveJsonCount');
+        const pdfSummary=$('archivePdfCountSummary'),jsonSummary=$('archiveJsonCountSummary');
+        if(pdf&&pdfSummary)pdfSummary.textContent=pdf.textContent;
+        if(json&&jsonSummary)jsonSummary.textContent=json.textContent;
+      };
+      mirrorArchiveCounts();
+      new MutationObserver(mirrorArchiveCounts).observe(archivePanel,{subtree:true,childList:true,characterData:true});
     }
     const historyPanel=$('batches')?.closest('.panel');
-    if(historyPanel){const historyHead=document.createElement('div');historyHead.className='history-heading';const historyTitle=document.createElement('strong');historyTitle.textContent='DATA ROASTING';const historyActions=document.createElement('div');historyActions.className='archive-actions';const importPdf=document.createElement('button');importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const importJson=document.createElement('button');importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const toggle=document.createElement('button');toggle.type='button';toggle.className='button subtle';toggle.id='toggleRoastHistory';toggle.setAttribute('aria-expanded','true');toggle.textContent='MINIMIZE';historyActions.append(importPdf,importJson,toggle);historyHead.append(historyTitle,historyActions);const historyContent=document.createElement('div');historyContent.id='roastHistoryContent';const historyList=$('batches');historyPanel.id='dataRoastingPanel';historyPanel.classList.add('data-roasting-panel');historyPanel.setAttribute('aria-label','Data Roasting');historyPanel.innerHTML='';historyPanel.append(historyHead,historyContent);const batchSection=document.createElement('section');batchSection.className='data-roasting-section roast-batch-section';const batchHeading=document.createElement('div');batchHeading.className='data-roasting-subheading';batchHeading.innerHTML='<strong>RIWAYAT BATCH</strong>';batchSection.append(batchHeading,historyList);historyContent.appendChild(batchSection);const localArchive=document.createElement('section');localArchive.className='local-roast-archive data-roasting-section';localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';historyContent.appendChild(localArchive);toggle.addEventListener('click',()=>{const collapsed=historyContent.hidden;historyContent.hidden=!collapsed;toggle.textContent=collapsed?'MINIMIZE':'LIHAT DATA';toggle.setAttribute('aria-expanded',String(collapsed));historyPanel.classList.toggle('history-collapsed',!collapsed);});if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();}
+    if(historyPanel){
+      const details=document.createElement('details');
+      details.id='dataRoastingPanel';
+      details.className='panel data-roasting-panel';
+      details.setAttribute('aria-label','Data Roasting');
+      const summary=document.createElement('summary');
+      summary.className='master-config-summary';
+      summary.innerHTML='<span>DATA ROASTING</span><span class="history-summary-count">BATCH <b id="roastBatchCountSummary">0</b></span>';
+      const historyContent=document.createElement('div');
+      historyContent.id='roastHistoryContent';
+      const historyList=$('batches');
+      const historyActions=document.createElement('div');
+      historyActions.className='archive-actions history-import-actions';
+      const importPdf=document.createElement('button');
+      importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';
+      importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});
+      const importJson=document.createElement('button');
+      importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';
+      importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});
+      historyActions.append(importPdf,importJson);
+      historyContent.appendChild(historyActions);
+      details.append(summary,historyContent);
+      historyPanel.id='dataRoastingPanel';
+      historyPanel.replaceWith(details);
+      historyPanel=details;
+      const batchSection=document.createElement('section');
+      batchSection.className='data-roasting-section roast-batch-section';
+      const batchHeading=document.createElement('div');
+      batchHeading.className='data-roasting-subheading';
+      batchHeading.innerHTML='<strong>RIWAYAT BATCH</strong>';
+      batchSection.append(batchHeading,historyList);
+      historyContent.appendChild(batchSection);
+      const localArchive=document.createElement('section');
+      localArchive.className='local-roast-archive data-roasting-section';
+      localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';
+      historyContent.appendChild(localArchive);
+      const mirrorBatchCount=()=>{
+        const count=historyList?.querySelectorAll('.batch-card,.batch-item,[data-batch]').length||0;
+        const target=$('roastBatchCountSummary');
+        if(target)target.textContent=String(count);
+      };
+      mirrorBatchCount();
+      if(historyList)new MutationObserver(mirrorBatchCount).observe(historyList,{subtree:true,childList:true});
+      if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();
+    }
     startForm.appendChild(startActions);
     startView.appendChild(startForm);
     if(archivePanel){startView.appendChild(archivePanel);renderDriveArchiveLists();}
