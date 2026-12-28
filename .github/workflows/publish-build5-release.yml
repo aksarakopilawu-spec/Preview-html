@@ -1,6 +1,7 @@
 name: Publish Build #5 APKs as GitHub Release
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - nitiartisan/base-v1.2-dev
