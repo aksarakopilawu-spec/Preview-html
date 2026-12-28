@@ -27,7 +27,7 @@ jobs:
             "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" \
             --output "$RUNNER_TEMP/nitikopi-source.tar.gz"
           tar -xzf "$RUNNER_TEMP/nitikopi-source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
-          test -f baseline-apk-v1.0/android-app/settings.gradle
+          test -f baseline-apk-v1.0/android-app/settings.gradle.kts
           test -f baseline-apk-v1.0/android-app/app/src/main/assets/dashboard.html
 
       - name: Set up JDK 17
