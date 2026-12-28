@@ -1,0 +1,50 @@
+name: Publish Build #5 APKs as GitHub Release
+
+on:
+  push:
+    branches:
+      - nitiartisan/base-v1.2-dev
+    paths:
+      - '.github/workflows/publish-build5-release.yml'
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified Build #5 artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets/demo release-assets/real
+          curl --fail --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/18031255928/zip" \
+            --output "$RUNNER_TEMP/demo-artifact.zip"
+          curl --fail --location \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/18031720144/zip" \
+            --output "$RUNNER_TEMP/real-artifact.zip"
+          unzip -j "$RUNNER_TEMP/demo-artifact.zip" '*.apk' -d release-assets/demo
+          unzip -j "$RUNNER_TEMP/real-artifact.zip" '*.apk' -d release-assets/real
+          test "$(find release-assets/demo -maxdepth 1 -name '*.apk' | wc -l)" -eq 1
+          test "$(find release-assets/real -maxdepth 1 -name '*.apk' | wc -l)" -eq 1
+
+      - name: Publish public GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create build-5-v1.2 \
+            release-assets/demo/*.apk \
+            release-assets/real/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "NitiArtisan Build #5 — V1.2" \
+            --notes "APK Demo dan Real dari Build #5 yang telah berhasil diverifikasi. Ini adalah build V1.2; identitas versi 1.2.0 dan label Demo GP² belum diterapkan pada artefak ini."
