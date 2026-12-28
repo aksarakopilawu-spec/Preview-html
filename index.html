@@ -406,6 +406,81 @@
 }
 </style>
 
+
+<style id="layout1-panel-spacing-scroll">
+/* Layout 1: separate cards with a consistent vertical rhythm. */
+.start-view{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:14px!important;
+}
+.start-view > #roastArchivePanel,
+.start-view > #dataRoastingPanel{
+  order:initial!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  position:relative!important;
+  inset:auto!important;
+  float:none!important;
+  clear:both!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  align-self:stretch!important;
+}
+.start-view > #roastArchivePanel{margin-top:0!important}
+.start-view > #dataRoastingPanel{margin-top:0!important}
+#roastArchivePanel .archive-columns{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:9px!important;
+  margin-top:10px!important;
+}
+#roastArchivePanel .archive-column{
+  width:100%!important;
+  min-width:0!important;
+}
+#roastArchivePanel .archive-column-content{
+  max-height:190px!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+#roastArchivePanel .archive-column-content[hidden],
+#dataRoastingPanel #roastHistoryContent[hidden]{display:none!important}
+#dataRoastingPanel #roastHistoryContent{
+  display:block!important;
+  max-height:310px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+}
+#dataRoastingPanel #roastHistoryContent[hidden]{
+  display:none!important;
+}
+#dataRoastingPanel .history-heading{
+  min-width:0;
+  flex-wrap:wrap;
+}
+#dataRoastingPanel .history-heading .archive-actions{
+  min-width:0;
+  flex-wrap:wrap;
+}
+#roastArchivePanel .archive-heading,
+#dataRoastingPanel .history-heading{
+  gap:8px;
+}
+@media(max-width:600px){
+  .start-view{gap:12px!important}
+  #roastArchivePanel .archive-column-content{max-height:160px!important}
+  #dataRoastingPanel #roastHistoryContent{max-height:260px}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
@@ -903,15 +978,15 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     if(archivePanel){
       archivePanel.querySelectorAll('.archive-column').forEach(column=>{
         const content=column.querySelector('.archive-column-content'),toggle=column.querySelector('.archive-toggle');
-        content.hidden=true;column.classList.add('is-collapsed');toggle.textContent='EXPAND';toggle.setAttribute('aria-expanded','false');
+        content.hidden=true;column.classList.add('is-collapsed');toggle.textContent='LIHAT';toggle.setAttribute('aria-expanded','false');
         toggle.addEventListener('click',()=>{
           const collapsed=content.hidden;content.hidden=!collapsed;column.classList.toggle('is-collapsed',!collapsed);
-          toggle.textContent=collapsed?'MINIMIZE':'EXPAND';toggle.setAttribute('aria-expanded',String(collapsed));
+          toggle.textContent=collapsed?'MINIMIZE':'LIHAT';toggle.setAttribute('aria-expanded',String(collapsed));
         });
       });
     }
     const historyPanel=$('batches')?.closest('.panel');
-    if(historyPanel){const historyHead=document.createElement('div');historyHead.className='history-heading';const historyTitle=document.createElement('strong');historyTitle.textContent='DATA ROASTING';const historyActions=document.createElement('div');historyActions.className='archive-actions';const importPdf=document.createElement('button');importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const importJson=document.createElement('button');importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const toggle=document.createElement('button');toggle.type='button';toggle.className='button subtle';toggle.id='toggleRoastHistory';toggle.setAttribute('aria-expanded','true');toggle.textContent='MINIMIZE';historyActions.append(importPdf,importJson,toggle);historyHead.append(historyTitle,historyActions);const historyContent=document.createElement('div');historyContent.id='roastHistoryContent';const historyList=$('batches');historyPanel.id='dataRoastingPanel';historyPanel.classList.add('data-roasting-panel');historyPanel.setAttribute('aria-label','Data Roasting');historyPanel.innerHTML='';historyPanel.append(historyHead,historyContent);const batchSection=document.createElement('section');batchSection.className='data-roasting-section roast-batch-section';const batchHeading=document.createElement('div');batchHeading.className='data-roasting-subheading';batchHeading.innerHTML='<strong>RIWAYAT BATCH</strong>';batchSection.append(batchHeading,historyList);historyContent.appendChild(batchSection);const localArchive=document.createElement('section');localArchive.className='local-roast-archive data-roasting-section';localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';historyContent.appendChild(localArchive);toggle.addEventListener('click',()=>{const collapsed=historyContent.hidden;historyContent.hidden=!collapsed;toggle.textContent=collapsed?'MINIMIZE':'SHOW DATA';toggle.setAttribute('aria-expanded',String(collapsed));historyPanel.classList.toggle('history-collapsed',!collapsed);});if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();}
+    if(historyPanel){const historyHead=document.createElement('div');historyHead.className='history-heading';const historyTitle=document.createElement('strong');historyTitle.textContent='DATA ROASTING';const historyActions=document.createElement('div');historyActions.className='archive-actions';const importPdf=document.createElement('button');importPdf.type='button';importPdf.className='button subtle';importPdf.textContent='IMPORT PDF';importPdf.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('pdf');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const importJson=document.createElement('button');importJson.type='button';importJson.className='button subtle';importJson.textContent='IMPORT JSON';importJson.addEventListener('click',()=>{if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.importLocalArchiveFiles==='function')NitiKopiAndroid.importLocalArchiveFiles('json');else archiveStatus('Import file lokal tersedia di aplikasi Android.',true);});const toggle=document.createElement('button');toggle.type='button';toggle.className='button subtle';toggle.id='toggleRoastHistory';toggle.setAttribute('aria-expanded','true');toggle.textContent='MINIMIZE';historyActions.append(importPdf,importJson,toggle);historyHead.append(historyTitle,historyActions);const historyContent=document.createElement('div');historyContent.id='roastHistoryContent';const historyList=$('batches');historyPanel.id='dataRoastingPanel';historyPanel.classList.add('data-roasting-panel');historyPanel.setAttribute('aria-label','Data Roasting');historyPanel.innerHTML='';historyPanel.append(historyHead,historyContent);const batchSection=document.createElement('section');batchSection.className='data-roasting-section roast-batch-section';const batchHeading=document.createElement('div');batchHeading.className='data-roasting-subheading';batchHeading.innerHTML='<strong>RIWAYAT BATCH</strong>';batchSection.append(batchHeading,historyList);historyContent.appendChild(batchSection);const localArchive=document.createElement('section');localArchive.className='local-roast-archive data-roasting-section';localArchive.innerHTML='<div class="data-roasting-subheading"><strong>ARSIP LOKAL · PDF &amp; JSON <span id="localRoastArchiveCount">0</span></strong></div><p id="localRoastArchiveStatus" class="archive-status" aria-live="polite">Pilih IMPORT PDF atau IMPORT JSON untuk menambahkan berkas dari perangkat.</p><div id="localRoastArchiveFiles" class="batches"><div class="empty">Memuat arsip lokal…</div></div>';historyContent.appendChild(localArchive);toggle.addEventListener('click',()=>{const collapsed=historyContent.hidden;historyContent.hidden=!collapsed;toggle.textContent=collapsed?'MINIMIZE':'LIHAT DATA';toggle.setAttribute('aria-expanded',String(collapsed));historyPanel.classList.toggle('history-collapsed',!collapsed);});if(window.NitiKopiAndroid&&typeof NitiKopiAndroid.listLocalArchiveFiles==='function')NitiKopiAndroid.listLocalArchiveFiles();}
     startForm.appendChild(startActions);
     startView.appendChild(startForm);
     if(archivePanel){startView.appendChild(archivePanel);renderDriveArchiveLists();}
