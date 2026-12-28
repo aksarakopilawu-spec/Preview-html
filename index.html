@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111713">
   <meta name="dashboard-version" content="1.4.5">
-  <title>NitiKopi Roast Dashboard v1.4.5</title>
+  <title>NitiArtisan DEMO APK Preview v1.4.5</title>
   <style>
     :root{color-scheme:dark;--bg:#101511;--panel:#191f1a;--line:#2b342d;--muted:#9ba89d;--cream:#f0eadb;--green:#c6f36a;--orange:#ffab65;--cyan:#78dce0;--red:#ef7770}
     *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 10% -15%,#293728 0,transparent 45%),var(--bg);color:var(--cream);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -446,6 +446,9 @@
   const savedEsp32Host=readSavedEsp32Host(),gateway=targetHost?`ws://${targetHost}:81/`:'',otaLinkHost=targetHost||savedEsp32Host,otaLink=otaLinkHost?`http://${otaLinkHost}/update`:'#';
   $('host').value=targetHost||savedEsp32Host;$('otaLink').href=otaLink;
   const WIB_ZONE='Asia/Jakarta',wibDateFormat=new Intl.DateTimeFormat('en-GB',{timeZone:WIB_ZONE,day:'2-digit',month:'2-digit',year:'numeric'}),wibTimeFormat=new Intl.DateTimeFormat('en-GB',{timeZone:WIB_ZONE,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  // Browser-only DEMO preview shim: expose the same demo-build flag as the Android DEMO APK.
+  // This copy never connects to the ESP32; the Android source asset remains unchanged.
+  window.NitiKopiAndroid=window.NitiKopiAndroid||{isDemoBuild:()=>true};
   const DEFAULT_ESP32_HOST=targetHost||savedEsp32Host,RECONNECT_DELAY_MS=2000;
   let ws=null,retryTimer=null,connectionHost=DEFAULT_ESP32_HOST,startedAt=null,running=false,demoMode=false,curveStartedAt=Date.now(),manualControlSelections={GAS:null,AIRFLOW:null};
   let demoSimulationTimer=null,demoBt=150,demoEt=150,demoLastTick=0,startDemoSimulation=null;
@@ -739,7 +742,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
   const logoBits='AAAAAHwAAAAAAAAAAMAH/4AAAAAP/AAD8B4/4AAAAH/+AA/wMA/4AAAB//8AP/BgA/wAAAc//wB/8MAB/AAACAf/AP/xgAH+AAAAA/8Bn/MAAP8AAAAD/wMP8wAAfwABAAH/AA/2AAB/gAIAAP4AD/YAAH+ABgAAfAAP9AAAP4AcAAAAAA/8AAA/wDgAAAAAD/wAAD/AeAAAAAAP+AAAP8D4AAAAAA/4AAA/wfAAAAAAD/gAAD/B8AAAAAAP+AAAP8PwAAAAAAf4AAA/w/AAAAAAB/gAAD/H8AAAAAAH8AAAP8fwAAAAAAfwAAA/x/AAAAAAB/AAAD/H8AAAAAAP8AAAP8fwAAAAAA/wAAA/x/AAAAAAD/AAAD/H8AAAAAAP8AAAH8fwAAAAAA/wAAAfx/AAAAAAD/AAAB/H8AAAAAAP8AAAH8fwAAAAAA/wAAAf5/AAAAAAD/AAAA/n8AAAAAAP8AAAD+fwAAAAAA/wAAAH9/AAAAAAD+AAAAfz8AAAAAAf4AAAA/PwAAAAAB/gAAAD+/AAAAAAH+AAAAH58AAAAAAfwAAAAP3wAAAAAD/AAAAAfvAAAAAAP4AAAAA/8AAAAAB/AAAAAA/wAAAAAH4AAAAAB/AAAAAA/AAAAAAB+AAAAAfgAAAAAAA8AAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcDAYGAAAAAAYAABwMBgYAAAAABgAAAAwABgAAAAAAAnAIHgYGMA4BmAIH+Bw/BgZwP4H+Bge8HBwGBnBzge4HBxwcDAYH4HHBxwcHHBwMBgfAYcGHBwccHAwGB+BhwYcHBxwcDAYHcGHBhwcHHBwMBgZwccHHBwccHA8GBjg/gf4HBxwcD4YGGD8BvAYAAAACAAAABAGAAAAAAAAAAAAAAYAAAAAAAAAAAAABgAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAABxwcOGHDiQAAAAAHFjYoY2OJAAAAAAQyHjhD4gsAAAAABDI2DEMCDgAAAAAEHj4sY+IGAAAAAAAMEBgggAYAAAAAAAAAAAAADAAAA==';
   const logoCanvas=$('logo'),logoCtx=logoCanvas.getContext('2d'),logoBytes=Uint8Array.from(atob(logoBits),c=>c.charCodeAt(0));logoCtx.fillStyle='#c6f36a';for(let i=0;i<logoCanvas.width*logoCanvas.height;i++)if(logoBytes[i>>3]&(0x80>>(i&7)))logoCtx.fillRect(i%logoCanvas.width,Math.floor(i/logoCanvas.width),1,1);
   $('exportWsLog').onclick=()=>{const firmwareLines=readFirmwareLog().map(event=>`${event.timestamp||'--'} | ${event.level||'WARN'} | ${event.component||'WEBSOCKET'} | ${event.code||'DIAGNOSTIC_GAP'} | ${event.message||''} | ${event.detail||''}`),wsLines=readWsLog();const content=['FIRMWARE DIAGNOSTICS',...firmwareLines,'','DASHBOARD / WEBSOCKET DIAGNOSTICS',...wsLines];const blob=new Blob([content.join('\n')],{type:'text/plain;charset=utf-8'}),anchor=document.createElement('a');anchor.href=URL.createObjectURL(blob);anchor.download=`nitikopi-diagnostic-log-${Date.now()}.txt`;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);};
-   window.addEventListener('pagehide',()=>{wsDiag('pagehide: clearing reconnect and closing socket');clearReconnect();if(ws){const socket=ws;ws=null;socket.onclose=null;socket.onerror=null;socket.onmessage=null;socket.close();}});setInterval(paintTimer,250);updateWibClock();setInterval(updateWibClock,1000);window.addEventListener('resize',draw);setRoastInputCollapsed(false);updateManualControlAvailability();renderSavedRoastInputs();initMasterGreenbean();initRoastArchive();initAppUpdater();renderBatches();renderReferenceSelector();draw();wsDiag('auto-connect invocation',{href:window.location.href,hostname:window.location.hostname,connectionHost});if(connectionHost && !(window.NitiKopiAndroid && NitiKopiAndroid.isDemoBuild())&&new URLSearchParams(window.location.search).get('demo')!=='1')connectWebSocket(connectionHost);else wsDiag('auto-connect skipped: demo build or empty connectionHost');
+   window.addEventListener('pagehide',()=>{wsDiag('pagehide: clearing reconnect and closing socket');clearReconnect();if(ws){const socket=ws;ws=null;socket.onclose=null;socket.onerror=null;socket.onmessage=null;socket.close();}});setInterval(paintTimer,250);updateWibClock();setInterval(updateWibClock,1000);window.addEventListener('resize',draw);setRoastInputCollapsed(false);updateManualControlAvailability();renderSavedRoastInputs();initMasterGreenbean();initRoastArchive();initAppUpdater();renderBatches();renderReferenceSelector();draw();wsDiag('auto-connect invocation',{href:window.location.href,hostname:window.location.hostname,connectionHost});if(connectionHost && !(window.NitiKopiAndroid && NitiKopiAndroid.isDemoBuild()))connectWebSocket(connectionHost);else wsDiag('auto-connect skipped: demo build or empty connectionHost');
 
   // v1.0.6 presentation layer: view switching and compact controls only.
   (function initV106Presentation(){
@@ -827,7 +830,7 @@ window.onNativeLocalArchiveImportStatus=function(result){const status=$('localRo
     demoButton.textContent='DEMO ROAST / PDF';
     demoButton.title='Simulasi batch lokal tanpa mengirim perintah ke ESP32.';
     startActions.appendChild(demoButton);
-    const isDemoApk=!!(window.NitiKopiAndroid&&NitiKopiAndroid.isDemoBuild())||new URLSearchParams(window.location.search).get('demo')==='1';
+    const isDemoApk=!!(window.NitiKopiAndroid&&NitiKopiAndroid.isDemoBuild());
     if(isDemoApk)startButton.hidden=true;else demoButton.hidden=true;
     const demoResultsPanel=$('resultsPanel');
     if(resetButton&&demoResultsPanel){const resultActions=demoResultsPanel.querySelector('.controls');if(resultActions)resultActions.appendChild(resetButton);else demoResultsPanel.appendChild(resetButton);}
