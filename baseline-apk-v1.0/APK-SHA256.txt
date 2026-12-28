@@ -1,0 +1,17 @@
+Reference APK (user-provided NitiKopi-Croaster-APK-V1.zip)
+File: app-debug.apk
+Size: 854663 bytes
+SHA-256: a89dc9f9fc5b2b7253ac441faf73f788694c52ce99ef06a7802a941ab9da1fd8
+
+Embedded dashboard asset
+File: android-app/app/src/main/assets/dashboard.html
+Size: 108293 bytes
+SHA-256: dd9ef79cf90f4a53caadeda51f393a4b2ddee51187235bbc59db96bbb836f1dd
+
+GitHub Actions artifact (NOT byte-identical to the reference APK)
+File: app-debug.apk
+Size: 857674 bytes
+SHA-256: 9d0daa1abc2aa5d7ef3908b6b52a4681e83e2a2aa1c98bddd74397672ca8b9d4
+
+Both APKs contain an embedded dashboard HTML asset with the same SHA-256:
+dd9ef79cf90f4a53caadeda51f393a4b2ddee51187235bbc59db96bbb836f1dd
