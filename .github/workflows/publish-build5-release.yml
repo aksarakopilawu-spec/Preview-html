@@ -46,6 +46,6 @@ jobs:
             release-assets/demo/*.apk \
             release-assets/real/*.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
+            --target "8a18092217e606be571ee044ccc8d908bf1a07718bcbcaa5bdd75bd3b28fda49" \
             --title "NitiArtisan Build #5 — V1.2" \
             --notes "APK Demo dan Real dari Build #5 yang telah berhasil diverifikasi. Ini adalah build V1.2; identitas versi 1.2.0 dan label Demo GP² belum diterapkan pada artefak ini."
